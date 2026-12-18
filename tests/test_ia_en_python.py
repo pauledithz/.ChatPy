@@ -82,6 +82,7 @@ class ModeQuizTests(unittest.TestCase):
         default = inspect.signature(ia_en_python.mode_quiz).parameters["nb_questions_max"].default
         self.assertEqual(default, 10)
 
+
     def test_loop_stops_after_nb_questions_max(self):
         """The quiz must ask exactly nb_questions_max questions, not loop forever."""
         output = self._run_quiz(
@@ -207,6 +208,35 @@ class ChatpyHistoryFileTests(unittest.TestCase):
             for first, second in pairs
         )
         self.assertTrue(found, "Expected an assistant goodbye followed by a user 'au revoir' entry")
+
+
+class ResumeConversationTests(unittest.TestCase):
+    def setUp(self):
+        self.bot = ia_en_python.ChatBot.__new__(ia_en_python.ChatBot)
+        self.bot.historique = [
+            {"role": "utilisateur", "message": "Comment créer une liste ?"},
+            {"role": "assistant", "message": "Une liste stocke plusieurs valeurs."},
+        ]
+
+    def test_resume_includes_topic_and_explanation(self):
+        texte = self.bot.resumer_conversation()
+        self.assertIn("Sujets abordés", texte)
+        self.assertIn("Comment créer une liste ?", texte)
+        self.assertIn("Une liste stocke plusieurs valeurs.", texte)
+
+    def test_empty_history_has_clear_guidance(self):
+        self.bot.historique = []
+        self.assertIn("pas encore d’échange", self.bot.resumer_conversation())
+
+    def test_web_message_shape_and_previous_summary_are_handled(self):
+        texte = self.bot.resumer_conversation([
+            {"type": "user", "text": "Comment créer une liste ?"},
+            {"type": "ai", "text": "Une liste stocke plusieurs valeurs."},
+            {"type": "user", "text": "Résumé"},
+            {"type": "ai", "text": "ancien résumé"},
+        ])
+        self.assertIn("Une liste stocke plusieurs valeurs.", texte)
+        self.assertNotIn("ancien résumé", texte)
 
 
 if __name__ == "__main__":

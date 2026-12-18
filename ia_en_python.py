@@ -392,6 +392,10 @@ def chatbot_response(message, seuil=None, trace=None):
         seuil = SEUIL_CORRESPONDANCE
     message = message.lower().strip()
 
+    if normaliser_texte(message) == "resume":
+        return ("Pour résumer la conversation, utilisez la commande « Résumé » "
+                "dans le terminal ou le chat du site.")
+
     # aide <sujet> — explication progressive débutant → avancé
     if message.startswith("aide "):
         sujet = message[5:].strip()
@@ -415,6 +419,7 @@ def chatbot_response(message, seuil=None, trace=None):
                 "  liste <catégorie>  — questions d'une seule catégorie (ex: liste fonctions)\n"
                 "  cherche <mot>      — questions contenant un mot-clé (ex: cherche liste)\n"
                 "  aide <sujet>       — explication détaillée débutant→avancé (ex: aide boucle)\n"
+                "  Résumé             — résumer les échanges de la conversation\n"
                 "  quiz               — tester vos connaissances Python\n"
                 "  historique         — relire la conversation ⚠️ utilisable uniquement via terminal\n"
                 "  clear              — effacer l'écran (l'historique reste sauvegardé) ⚠️ utilisable uniquement via terminal\n"
@@ -847,6 +852,47 @@ class ChatBot:
                 response += f"  {i}. {sug}\n"
         return response
 
+    def resumer_conversation(self, messages=None):
+        """Produit un résumé lisible des échanges fournis, ou de l'historique CLI."""
+        source = self.historique if messages is None else messages
+        echanges = []
+        question = None
+        for entree in source:
+            if not isinstance(entree, dict):
+                continue
+            role = entree.get("role", entree.get("type"))
+            texte = entree.get("message", entree.get("text"))
+            if not isinstance(texte, str) or not texte.strip():
+                continue
+            if role in ("utilisateur", "user"):
+                if normaliser_texte(texte) == "resume":
+                    question = None
+                    continue
+                question = texte.strip()
+            elif role in ("assistant", "ai") and question is not None:
+                echanges.append((question, texte.strip()))
+                question = None
+
+        if not echanges:
+            return "Il n’y a pas encore d’échange à résumer. Posez une question, puis retapez « Résumé »."
+
+        blocs = ["📝 Résumé de la conversation", ""]
+        sujets = []
+        for q, a in echanges[-8:]:
+            q_court = re.sub(r"\s+", " ", q).strip()
+            if len(q_court) > 160:
+                q_court = q_court[:157].rstrip() + "…"
+            sujets.append(q_court)
+        blocs.append("Sujets abordés : " + "; ".join(sujets) + ".")
+        blocs.extend(["", "Explications à retenir :"])
+        for q, a in echanges[-5:]:
+            a_court = "\n".join(re.sub(r"[ \t]+", " ", ligne).strip()
+                                  for ligne in a.splitlines()).strip()
+            if len(a_court) > 500:
+                a_court = a_court[:497].rsplit(" ", 1)[0] + "…"
+            blocs.append(f"• Question : {q}\n  Explication : {a_court}")
+        return "\n".join(blocs)
+
     def afficher_historique(self):
         print("\n📜 Historique:\n")
         for msg in self.historique:
@@ -906,6 +952,12 @@ if __name__ == "__main__":
         try:
             user_input = input("👤 Vous: ").strip()
             if not user_input:
+                continue
+
+            if normaliser_texte(user_input) == "resume":
+                print_colored("\n✨ Bot:", "blue")
+                print(bot.resumer_conversation())
+                print()
                 continue
 
             if user_input.lower() == "historique":

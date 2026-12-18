@@ -58,14 +58,87 @@
 
     // ChatPyAvatar vient de nav-compte.js : même repli sur l'initiale que dans
     // la barre de navigation, à une autre taille.
-    profil.appendChild(window.ChatPyAvatar
+    var zonePhoto = el('div', 'profil-photo-zone');
+    zonePhoto.appendChild(window.ChatPyAvatar
       ? window.ChatPyAvatar(moi, 'profil-photo', 'profil-initiale', 72)
       : el('span', 'profil-photo profil-initiale', (moi.nom || '?').charAt(0).toUpperCase()));
 
+    var selectionPhoto = el('input', 'profil-photo-input');
+    selectionPhoto.type = 'file';
+    selectionPhoto.accept = 'image/jpeg,image/png,image/webp';
+    selectionPhoto.setAttribute('aria-label', T('compte.photo_choisir'));
+    selectionPhoto.tabIndex = -1;
+
+    var boutonPhoto = el('button', 'profil-photo-action');
+    boutonPhoto.type = 'button';
+    boutonPhoto.title = T('compte.photo_choisir');
+    boutonPhoto.setAttribute('aria-label', T('compte.photo_choisir'));
+    boutonPhoto.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.5"/><path d="M18 10h.01"/></svg>';
+    boutonPhoto.addEventListener('click', function () { selectionPhoto.click(); });
+
+    var messagePhoto = el('span', 'profil-photo-message');
+    messagePhoto.setAttribute('role', 'status');
+    messagePhoto.setAttribute('aria-live', 'polite');
+    zonePhoto.appendChild(boutonPhoto);
+    zonePhoto.appendChild(selectionPhoto);
+    profil.appendChild(zonePhoto);
+
+    selectionPhoto.addEventListener('change', function () {
+      var fichier = selectionPhoto.files && selectionPhoto.files[0];
+      if (!fichier) return;
+      if (['image/jpeg', 'image/png', 'image/webp'].indexOf(fichier.type) === -1) {
+        messagePhoto.textContent = T('compte.photo_format');
+        selectionPhoto.value = '';
+        return;
+      }
+      if (fichier.size > 8 * 1024 * 1024) {
+        messagePhoto.textContent = T('compte.photo_trop_lourde');
+        selectionPhoto.value = '';
+        return;
+      }
+
+      var lecteur = new FileReader();
+      lecteur.onerror = function () { messagePhoto.textContent = T('compte.photo_erreur'); };
+      lecteur.onload = function () {
+        var image = new Image();
+        image.onerror = function () { messagePhoto.textContent = T('compte.photo_erreur'); };
+        image.onload = function () {
+          var facteur = Math.min(1, 512 / Math.max(image.naturalWidth, image.naturalHeight));
+          var canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(image.naturalWidth * facteur));
+          canvas.height = Math.max(1, Math.round(image.naturalHeight * facteur));
+          var contexte = canvas.getContext('2d');
+          if (!contexte) { messagePhoto.textContent = T('compte.photo_erreur'); return; }
+          contexte.drawImage(image, 0, 0, canvas.width, canvas.height);
+          var photo = canvas.toDataURL('image/webp', 0.84);
+          if (photo.indexOf('data:image/webp;') !== 0) photo = canvas.toDataURL('image/jpeg', 0.86);
+          try {
+            var cle = window.ChatPyClePhotoLocale
+              ? window.ChatPyClePhotoLocale(moi)
+              : 'chatpy.avatar.v1.' + encodeURIComponent((moi.fournisseur || 'compte') + ':' + (moi.id || moi.email || moi.nom || 'compte'));
+            window.localStorage.setItem(cle, photo);
+            moi.photo = photo;
+            var nouvellePhoto = window.ChatPyAvatar
+              ? window.ChatPyAvatar(moi, 'profil-photo', 'profil-initiale', 72)
+              : el('img', 'profil-photo');
+            if (!window.ChatPyAvatar) nouvellePhoto.src = photo;
+            zonePhoto.querySelector('.profil-photo, .profil-initiale').replaceWith(nouvellePhoto);
+            document.dispatchEvent(new CustomEvent('chatpy:avatar', { detail: { photo: photo } }));
+            messagePhoto.textContent = T('compte.photo_modifiee');
+          } catch (e) {
+            messagePhoto.textContent = T('compte.photo_erreur');
+          }
+        };
+        image.src = lecteur.result;
+      };
+      lecteur.readAsDataURL(fichier);
+      selectionPhoto.value = '';
+    });
     var infos = el('div', 'profil-infos');
     infos.appendChild(el('div', 'profil-nom', moi.nom || T('commun.compte_chatpy')));
     if (moi.email) infos.appendChild(el('div', 'profil-email', moi.email));
     infos.appendChild(badgeFournisseur(moi.fournisseur));
+    infos.appendChild(messagePhoto);
     profil.appendChild(infos);
 
     carte.appendChild(profil);

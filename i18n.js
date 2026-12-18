@@ -458,6 +458,11 @@
       'Sua identidade de acesso e suas configurações de exibição.'
     ],
     'compte.identite': ['Identité', 'Identity', 'Identidad', 'Identität', 'Identità', 'Identidade'],
+    'compte.photo_choisir': ['Changer la photo de profil', 'Change profile photo', 'Cambiar la foto de perfil', 'Profilbild ändern', 'Cambia la foto profilo', 'Alterar foto do perfil'],
+    'compte.photo_modifiee': ['Photo de profil mise à jour sur cet appareil.', 'Profile photo updated on this device.', 'Foto de perfil actualizada en este dispositivo.', 'Profilbild auf diesem Gerät aktualisiert.', 'Foto profilo aggiornata su questo dispositivo.', 'Foto do perfil atualizada neste dispositivo.'],
+    'compte.photo_format': ['Choisissez une image JPG, PNG ou WebP.', 'Choose a JPG, PNG, or WebP image.', 'Elige una imagen JPG, PNG o WebP.', 'Wählen Sie ein JPG-, PNG- oder WebP-Bild.', 'Scegli un’immagine JPG, PNG o WebP.', 'Escolha uma imagem JPG, PNG ou WebP.'],
+    'compte.photo_trop_lourde': ['Cette image dépasse la limite de 8 Mo.', 'This image is larger than the 8 MB limit.', 'La imagen supera el límite de 8 MB.', 'Dieses Bild überschreitet die Grenze von 8 MB.', 'Questa immagine supera il limite di 8 MB.', 'Esta imagem ultrapassa o limite de 8 MB.'],
+    'compte.photo_erreur': ['Impossible de charger cette image. Essayez-en une autre.', 'Could not load this image. Try another one.', 'No se pudo cargar la imagen. Prueba con otra.', 'Bild konnte nicht geladen werden. Versuchen Sie ein anderes.', 'Impossibile caricare l’immagine. Provane un’altra.', 'Não foi possível carregar a imagem. Tente outra.'],
     'compte.chargement': ['Chargement…', 'Loading…', 'Cargando…', 'Wird geladen …', 'Caricamento…', 'Carregando…'],
     'compte.identite_indisponible': [
       'Identité indisponible : le serveur ChatPy ne répond pas.',

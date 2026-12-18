@@ -655,12 +655,22 @@ function reglages() {
 const DUREE_MIN_SAISIE = 550;
 
 async function sendMessage(message) {
+  const estResume = ['résumé', 'resume'].includes(message.trim().toLowerCase());
   const response = await fetch('/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     // Le serveur ne mémorise pas ce réglage : `bot` est un singleton partagé
     // par tous les visiteurs et par le CLI. Il voyage donc à chaque message.
-    body: JSON.stringify({ message, sensibilite: reglages().sensibilite })
+    body: JSON.stringify({
+      message,
+      sensibilite: reglages().sensibilite,
+      // Le message Résumé vient déjà d'être ajouté au fil : on l'exclut du
+      // contexte pour résumer les échanges précédents uniquement.
+      historique: estResume && conversation ? conversation.messages.slice(0, -1).map((m) => ({
+        type: m.type,
+        text: m.text
+      })) : []
+    })
   });
   if (!response.ok) {
     throw new Error('Erreur serveur (' + response.status + ')');

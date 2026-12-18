@@ -61,6 +61,11 @@
   --accent: #fff;
   --accent-texte: #000;
   --accent-survol: #ddd;
+  --texte-sur-voile: #fff;
+  --palette-neutre: #777;
+  --palette-ocean: #2563eb;
+  --palette-foret: #16834a;
+  --palette-violet: #7c3aed;
 
   /* Bulles de conversation. */
   --msg-user-fond: #1e1e1e;
@@ -159,6 +164,81 @@
     --bulle-contour: #e4e4dc;
   }
 }
+
+/* Accueil guidé, affiché au premier passage d'un compte dans le chat. */
+.onboarding[hidden] { display: none; }
+.onboarding { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 1.25rem; background: var(--voile); backdrop-filter: blur(14px); opacity: 0; transition: opacity .35s ease; }
+.onboarding.visible { opacity: 1; }
+.onboarding.sortie { opacity: 0; }
+.onboarding-carte { width: min(100%, 650px); min-height: 490px; padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid var(--bord); border-radius: 26px; background: var(--fond-panneau); color: var(--texte-0); box-shadow: 0 30px 100px var(--ombre); transform: translateY(18px) scale(.98); transition: transform .45s cubic-bezier(.2,.8,.2,1); display: flex; flex-direction: column; }
+.onboarding.visible .onboarding-carte { transform: translateY(0) scale(1); }
+.onboarding-entete, .onboarding-pied { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.onboarding-etape, .onboarding-kicker { color: var(--accent); font-size: .72rem; font-weight: 750; letter-spacing: .14em; }
+.onboarding-fermer { border: 0; background: transparent; color: var(--texte-2); cursor: pointer; }
+.onboarding-contenu { flex: 1; padding: 2rem 0 1.4rem; animation: bienvenueEntree .35s ease both; }
+.onboarding-contenu h1 { margin: .55rem 0 .45rem; color: var(--texte-0); font: 600 clamp(1.8rem, 5vw, 2.5rem)/1.12 'Fraunces', Georgia, serif; }
+.onboarding-intro, .onboarding-note { color: var(--texte-2); line-height: 1.65; }
+.onboarding-champ { display: grid; gap: .45rem; margin-top: 1.1rem; color: var(--texte-1); font-size: .88rem; font-weight: 650; }
+.onboarding-champ select { width: 100%; padding: .8rem .9rem; color: var(--texte-0); background: var(--fond-champ); border: 1px solid var(--bord); border-radius: 12px; font: inherit; }
+.onboarding-reglages { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.onboarding-apercu { margin-top: 1.3rem; padding: 1rem; border: 1px solid var(--bord); border-radius: 17px; background: var(--fond); }
+.onboarding-apercu-titre { margin-bottom: .7rem; color: var(--texte-2); font-size: .75rem; font-weight: 700; }
+.onboarding-mini-chat { display: grid; gap: .55rem; }
+.onboarding-bot, .onboarding-user { width: fit-content; max-width: 82%; padding: .65rem .85rem; border-radius: 14px; font-size: var(--taille-chat); transition: background .25s, color .25s, transform .25s; }
+.onboarding-bot { background: var(--bulle-fond); color: #222; border: 1px solid var(--bulle-contour); }
+.onboarding-user { justify-self: end; background: var(--msg-user-fond); color: var(--msg-user-texte); }
+.onboarding-mini-input { display: flex; justify-content: space-between; margin-top: .75rem; padding: .6rem .8rem; color: var(--texte-3); border: 1px solid var(--bord); border-radius: 11px; font-size: .76rem; }
+.onboarding-mini-input b { color: var(--accent); }
+.onboarding-progression { display: flex; gap: .35rem; }
+.onboarding-progression i { width: 8px; height: 8px; border-radius: 9px; background: var(--bord); transition: width .25s, background .25s; }
+.onboarding-progression i.actif { width: 24px; background: var(--accent); }
+.onboarding-progression i.fait { background: var(--accent); }
+.onboarding-suivant { padding: .82rem 1.2rem; border: 0; border-radius: 12px; color: var(--accent-texte); background: var(--accent); font-weight: 700; cursor: pointer; transition: transform .2s, background .2s; }
+.onboarding-suivant:hover { background: var(--accent-survol); transform: translateY(-2px); }
+@keyframes bienvenueEntree { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+@media (max-width: 560px) { .onboarding { padding: .7rem; } .onboarding-carte { min-height: min(620px, calc(100dvh - 1.4rem)); border-radius: 20px; } .onboarding-reglages { grid-template-columns: 1fr; gap: .1rem; } .onboarding-contenu { padding-top: 1.2rem; } }
+@media (prefers-reduced-motion: reduce) { .onboarding, .onboarding-carte, .onboarding-contenu, .onboarding * { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+
+/* Onboarding plein écran, avec des choix visibles comme des cartes Figma. */
+.onboarding { padding: 0; background: var(--fond); backdrop-filter: none; }
+.onboarding-carte { width: 100%; height: 100dvh; min-height: 100dvh; max-width: none; padding: clamp(1.25rem, 4vw, 3.5rem) clamp(1.25rem, 7vw, 7rem); border: 0; border-radius: 0; background: radial-gradient(ellipse at 82% 18%, var(--lueur), transparent 34%), var(--fond); box-shadow: none; transform: translateY(14px); }
+.onboarding.visible .onboarding-carte { transform: translateY(0); }
+.onboarding-entete { width: 100%; }
+.onboarding-contenu { width: min(100%, 1120px); margin: auto; padding: clamp(1.4rem, 4vh, 3rem) 0; }
+.onboarding-contenu h1 { margin: .7rem 0 1.8rem; font-size: clamp(2.35rem, 5.2vw, 4.4rem); letter-spacing: -.035em; }
+.onboarding-intro { margin-top: -1.15rem; margin-bottom: 2rem; font-size: 1.08rem; }
+.onboarding-question { margin-top: 1.7rem; }
+.onboarding-question h2 { margin: 0 0 .85rem; color: var(--texte-1); font-size: .96rem; font-weight: 650; }
+.onboarding-choix { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.onboarding-question:first-of-type .onboarding-choix { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.onboarding-option { position: relative; display: flex; min-height: 64px; align-items: center; gap: .75rem; padding: .9rem 1rem; border: 1px solid var(--bord); border-radius: 15px; color: var(--texte-1); background: var(--fond-panneau); text-align: left; font: inherit; font-size: .92rem; cursor: pointer; transition: border-color .2s, background .2s, transform .2s, box-shadow .2s; }
+.onboarding-option:hover { border-color: var(--accent); transform: translateY(-2px); }
+.onboarding-option.selected { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--fond-panneau)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 16%, transparent); }
+.onboarding-option-icone { display: grid; flex: 0 0 34px; width: 34px; height: 34px; place-items: center; border-radius: 11px; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--fond)); font-size: 1.1rem; font-weight: 700; }
+.onboarding-option-icone[data-option-val="neutre"] { color: var(--palette-neutre); }
+.onboarding-option-icone[data-option-val="ocean"] { color: var(--palette-ocean); }
+.onboarding-option-icone[data-option-val="foret"] { color: var(--palette-foret); }
+.onboarding-option-icone[data-option-val="violet"] { color: var(--palette-violet); }
+.onboarding-choix[data-groupe="theme"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.onboarding-choix[data-groupe="couleur"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.onboarding-apercu { width: min(100%, 680px); margin: 1.8rem auto 0; padding: 1.1rem 1.25rem; }
+.onboarding-apercu-titre { font-size: .8rem; }
+.onboarding-mini-chat { grid-template-columns: 1fr 1fr; align-items: center; }
+.onboarding-user { justify-self: end; }
+.onboarding-mini-input { margin-top: .9rem; }
+.onboarding-fini { min-height: min(56vh, 520px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.onboarding-fini-icone { display: grid; width: 88px; height: 88px; margin-bottom: 1.5rem; place-items: center; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--bord)); border-radius: 50%; color: var(--accent-texte); background: var(--accent); box-shadow: 0 0 0 14px color-mix(in srgb, var(--accent) 9%, transparent); font-size: 2rem; animation: bienvenueEntree .55s var(--ressort) both; }
+.onboarding-fini h1 { margin-bottom: .6rem; }
+.onboarding-fini p { max-width: 560px; color: var(--texte-2); font-size: 1.08rem; line-height: 1.7; }
+.onboarding-pied { width: min(100%, 1120px); margin: 0 auto; }
+@media (max-width: 800px) { .onboarding-carte { padding: 1.25rem 1.4rem; overflow-y: auto; } .onboarding-choix, .onboarding-choix[data-groupe="theme"], .onboarding-choix[data-groupe="couleur"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } .onboarding-option { min-height: 58px; padding: .7rem; font-size: .85rem; } .onboarding-mini-chat { grid-template-columns: 1fr; } }
+@media (max-width: 460px) { .onboarding-contenu h1 { font-size: 2.2rem; } .onboarding-choix { gap: .5rem; } .onboarding-option { gap: .5rem; } .onboarding-option-icone { flex-basis: 28px; width: 28px; height: 28px; } }
+
+/* Les palettes doivent aussi gagner sur le thème clair choisi manuellement,
+   même lorsque le système de l'appareil préfère le thème sombre. */
+:root[data-theme="clair"][data-couleur="ocean"] { --accent: #2563eb; --accent-texte: #fff; --accent-survol: #1d4ed8; --msg-user-fond: #dbeafe; --msg-user-texte: #172554; --focus: rgba(37, 99, 235, .2); --lueur: rgba(37, 99, 235, .1); }
+:root[data-theme="clair"][data-couleur="foret"] { --accent: #16834a; --accent-texte: #fff; --accent-survol: #116b3b; --msg-user-fond: #dcfce7; --msg-user-texte: #14532d; --focus: rgba(22, 131, 74, .2); --lueur: rgba(22, 131, 74, .1); }
+:root[data-theme="clair"][data-couleur="violet"] { --accent: #7c3aed; --accent-texte: #fff; --accent-survol: #6d28d9; --msg-user-fond: #ede9fe; --msg-user-texte: #3b0764; --focus: rgba(124, 58, 237, .2); --lueur: rgba(124, 58, 237, .1); }
 
 /* Choix explicite « clair » : gagne même si le système est en sombre. */
 :root[data-theme="clair"] {
@@ -1907,6 +1987,13 @@ a.btn {
   border: 1px solid var(--bord);
   flex: none;
 }
+.profil-photo-zone { position: relative; width: 72px; height: 72px; flex: none; border-radius: 50%; }
+.profil-photo-action { position: absolute; inset: 0; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; color: var(--texte-sur-voile); background: var(--voile); opacity: 0; cursor: pointer; transition: opacity .2s ease, transform .2s var(--ressort); }
+.profil-photo-zone:hover .profil-photo-action, .profil-photo-action:focus-visible { opacity: 1; }
+.profil-photo-action:hover { transform: scale(1.04); }
+.profil-photo-action svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.profil-photo-input { display: none; }
+.profil-photo-message { display: block; min-height: 1.2em; margin-top: .45rem; color: var(--texte-4); font-size: .78rem; }
 .profil-initiale {
   display: flex;
   align-items: center;

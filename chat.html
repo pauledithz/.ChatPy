@@ -18,6 +18,13 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<section class="onboarding" id="onboarding" hidden aria-modal="true" role="dialog" aria-labelledby="onboardingTitre">
+  <div class="onboarding-carte">
+    <div class="onboarding-entete"><span class="onboarding-etape" id="onboardingEtape">01 / 03</span><button type="button" class="onboarding-fermer" id="onboardingPasser" aria-label="Passer l’accueil">Passer</button></div>
+    <div class="onboarding-contenu" id="onboardingContenu"></div>
+    <div class="onboarding-pied"><div class="onboarding-progression" id="onboardingProgression"><i></i><i></i><i></i><i></i><i></i></div><button type="button" class="onboarding-suivant" id="onboardingSuivant">Continuer <span aria-hidden="true">→</span></button></div>
+  </div>
+</section>
 <div class="page-shell chat-page-shell">
 
   <nav class="nav">
@@ -114,5 +121,6 @@
 </div>
 <script src="nav-compte.js"></script>
 <script src="chat.js"></script>
+<script src="onboarding.js"></script>
 </body>
 </html>
