@@ -16,7 +16,8 @@ import base_donnees as bdd
 import comptes
 import conversations as conv
 import signalements
-from ia_en_python import bot, demarrer_quiz, repondre_quiz, signaler_reponse_inutile
+from ia_en_python import (bot, demarrer_quiz, normaliser_texte, repondre_quiz,
+                          signaler_reponse_inutile)
 
 _DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -33,6 +34,7 @@ FICHIERS_PUBLICS = frozenset({
     "style.css",
     "script.js",
     "chat.js",
+    "onboarding.js",
     "compte.js",
     "signaler.js",
     "conditions.html",
@@ -538,6 +540,22 @@ def api_chat():
     message, erreur = _lire_message()
     if erreur:
         return erreur
+
+    # Le site conserve les conversations séparément. Le résumé reçoit donc
+    # uniquement le fil actif fourni par ce navigateur, jamais l'historique
+    # global du singleton `bot`.
+    if normaliser_texte(message) == "resume":
+        data = request.get_json(silent=True)
+        messages = data.get("historique", []) if isinstance(data, dict) else []
+        if not isinstance(messages, list):
+            messages = []
+        messages = [m for m in messages[-100:] if isinstance(m, dict)]
+        response = bot.resumer_conversation(messages)
+        return jsonify({"response": response,
+                        "suggestions": [],
+                        "titre_suggestions": "",
+                        "feedback_possible": False,
+                        "quiz_actif": session.get("quiz") is not None})
 
     # Un quiz en cours capte tous les messages : ils sont des réponses, pas des
     # questions. On les tient hors de l'historique et du journal des lacunes.

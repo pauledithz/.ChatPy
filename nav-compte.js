@@ -22,13 +22,31 @@
     return window.ChatPyI18n ? window.ChatPyI18n.t(cle, params) : cle;
   }
 
+  // La photo choisie dans les réglages reste locale à cet appareil, comme les
+  // préférences d'affichage. Elle surcharge la photo du fournisseur partout
+  // où l'identité partagée est utilisée (nav, compte et conversation).
+  function clePhotoLocale(moi) {
+    var identifiant = moi.id || moi.email || moi.nom || 'compte';
+    return 'chatpy.avatar.v1.' + encodeURIComponent((moi.fournisseur || 'compte') + ':' + identifiant);
+  }
+  window.ChatPyClePhotoLocale = clePhotoLocale;
+
   var navCompte = document.getElementById('navCompte');
 
   // Une seule requête par page, partagée. Le .catch() rend une identité vide
   // plutôt que de rejeter : aucun appelant n'a besoin de gérer l'erreur.
   window.ChatPyMoi = fetch('/api/moi')
     .then(function (reponse) { return reponse.ok ? reponse.json() : null; })
-    .then(function (moi) { return moi || { connecte: false, oauth_disponible: false }; })
+    .then(function (moi) {
+      moi = moi || { connecte: false, oauth_disponible: false };
+      if (moi.connecte) {
+        try {
+          var photo = window.localStorage.getItem(clePhotoLocale(moi));
+          if (photo && /^data:image\/(?:jpeg|png|webp);base64,/i.test(photo)) moi.photo = photo;
+        } catch (e) { /* stockage indisponible : la photo du fournisseur reste active */ }
+      }
+      return moi;
+    })
     .catch(function () { return { connecte: false, oauth_disponible: false }; });
 
   // ── Liens vers l'accueil ──────────────────────────────────────────────────
@@ -104,6 +122,17 @@
   // Partagé avec compte.js et chat.js, qui affichent le même avatar dans
   // d'autres tailles : une seule gestion du repli sur l'initiale.
   window.ChatPyAvatar = avatar;
+
+  document.addEventListener('chatpy:avatar', function (event) {
+    if (!navCompte || !event.detail || !event.detail.photo) return;
+    var bouton = navCompte.querySelector('.compte-bouton');
+    var ancien = bouton && bouton.querySelector('.nav-photo, .nav-initiale');
+    if (!ancien) return;
+    ancien.replaceWith(avatar({
+      nom: ancien.textContent || '',
+      photo: event.detail.photo
+    }, 'nav-photo', 'nav-initiale', 28));
+  });
 
   function itemMenu(cle, cheminIcone, options) {
     options = options || {};
