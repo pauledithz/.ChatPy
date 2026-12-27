@@ -56,6 +56,25 @@ MOTS_VIDES = frozenset({
     "exemple", "utilisez", "utiliser", "utilise", "methode", "mot", "cle", "cles",
 })
 
+# Variantes de vocabulaire qui expriment la même action dans les questions FAQ.
+SYNONYMES_INTENTION = {
+    "enlever": "supprimer",
+    "enleve": "supprimer",
+    "enleves": "supprimer",
+    "enlevez": "supprimer",
+    "retirer": "supprimer",
+    "retire": "supprimer",
+    "retires": "supprimer",
+    "retirez": "supprimer",
+    "oter": "supprimer",
+    "ote": "supprimer",
+    "otez": "supprimer",
+    "effacer": "supprimer",
+    "efface": "supprimer",
+    "effaces": "supprimer",
+    "effacez": "supprimer",
+}
+
 # Poids du recouvrement de vocabulaire dans le score de correspondance : le
 # sujet évoqué compte plus que la ressemblance lettre à lettre, sinon
 # "supprimer une variable" matche "déclarer une variable" avec 85% de confiance.
@@ -177,6 +196,10 @@ def _score_correspondance(message_norm, question_norm):
     diffèrent que d'un mot ("supprimer"/"déclarer" une variable) ; le vocabulaire
     seul rate les fautes de frappe. Les deux combinés se corrigent mutuellement.
     """
+    message_norm = " ".join(SYNONYMES_INTENTION.get(mot, mot)
+                            for mot in message_norm.split())
+    question_norm = " ".join(SYNONYMES_INTENTION.get(mot, mot)
+                             for mot in question_norm.split())
     sim_car = calcul_similarite(message_norm, question_norm)
     recouvrement = _recouvrement_mots(_mots_significatifs(message_norm),
                                       _mots_significatifs(question_norm))
