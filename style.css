@@ -424,6 +424,89 @@ body {
 }
 .nav-links a:hover::after { transform: scaleX(1); }
 
+/* Menu de navigation plein écran : le bouton n'apparaît qu'une fois le
+   contrôleur prêt, pour garder les liens accessibles sans JavaScript. */
+.nav-menu-toggle { display: none; }
+.nav.menu-initialise .nav-links { display: none; }
+.nav.menu-initialise .nav-menu-toggle {
+  display: inline-flex; align-items: center; gap: 10px; position: relative; z-index: 52;
+  min-height: 44px; padding: 0 16px; border: 1px solid var(--bord-fort); border-radius: 999px;
+  background: var(--fond-eleve); color: var(--texte-0); font: inherit; font-size: 13px;
+  cursor: pointer; transition: background .25s ease, color .25s ease, transform .3s var(--ressort);
+}
+.nav-menu-toggle:hover { background: var(--texte-0); color: var(--fond); transform: translateY(-2px); }
+.nav-menu-icone { display: grid; gap: 5px; width: 18px; }
+.nav-menu-icone i { display: block; height: 1px; background: currentColor; transition: transform .35s var(--ressort); }
+.nav-menu-icone i:last-child { width: 12px; margin-left: auto; }
+.nav-menu-ouvert .nav-menu-icone i:first-child { transform: translateY(3px) rotate(45deg); }
+.nav-menu-ouvert .nav-menu-icone i:last-child { width: 18px; transform: translateY(-3px) rotate(-45deg); }
+.nav.menu-initialise.nav-menu-ouvert .nav-links {
+  position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; justify-content: center;
+  gap: clamp(.35rem, 2vh, 1.4rem); padding: clamp(5rem, 13vh, 9rem) clamp(1.5rem, 11vw, 10rem);
+  background: color-mix(in srgb, var(--fond) 96%, transparent); backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px); border: 0; animation: menuFond .45s var(--ressort) both;
+}
+.nav.menu-initialise.nav-menu-ouvert .nav-links a {
+  width: fit-content; color: var(--texte-0); font-size: clamp(2rem, 6vw, 5rem); line-height: 1.08;
+  letter-spacing: -.055em; opacity: 0; transform: translateY(22px); animation: menuLien .55s var(--ressort) forwards;
+}
+.nav.menu-initialise.nav-menu-ouvert .nav-links a:nth-child(1) { animation-delay: .06s; }
+.nav.menu-initialise.nav-menu-ouvert .nav-links a:nth-child(2) { animation-delay: .11s; }
+.nav.menu-initialise.nav-menu-ouvert .nav-links a:nth-child(3) { animation-delay: .16s; }
+.nav.menu-initialise.nav-menu-ouvert .nav-links a:nth-child(4) { animation-delay: .21s; }
+.nav.menu-initialise.nav-menu-ouvert .nav-links a:nth-child(5) { animation-delay: .26s; }
+.nav.menu-initialise.nav-menu-ouvert .nav-links a::after { bottom: -.08em; height: 2px; background: var(--accent); }
+.nav.menu-initialise.nav-menu-ouvert .nav-links a:hover::after { transform: scaleX(1); }
+.nav-menu-ouvert::after {
+  content: "ChatPy"; position: fixed; right: 6vw; bottom: 4vh; z-index: 51; pointer-events: none;
+  color: var(--texte-0); opacity: .035; font-size: clamp(5rem, 22vw, 20rem); line-height: .8;
+  letter-spacing: -.09em; font-weight: 500;
+}
+@keyframes menuFond { from { opacity: 0; } to { opacity: 1; } }
+@keyframes menuLien { to { opacity: 1; transform: none; } }
+
+/* Présentation du vrai flux de réponse. Les points lumineux suivent
+   l'accent configuré dans /compte. */
+.fonctionnement {
+  position: relative; isolation: isolate; overflow: hidden; padding: clamp(4rem, 9vw, 7rem) 0;
+  border-top: 1px solid var(--bord-faible); border-bottom: 1px solid var(--bord-faible);
+  background: radial-gradient(ellipse at 50% 0%, var(--lueur), transparent 60%), var(--fond-eleve);
+  scroll-margin-top: 90px;
+}
+.fonctionnement::before { content: ""; position: absolute; z-index: 0; inset: -65% -35%; pointer-events: none; opacity: .46; filter: blur(32px); -webkit-mask-image: radial-gradient(ellipse at center, #000 18%, transparent 72%); mask-image: radial-gradient(ellipse at center, #000 18%, transparent 72%); background: repeating-conic-gradient(from 8deg at 50% 50%, transparent 0deg 11deg, color-mix(in srgb, var(--accent) 8%, transparent) 13deg 15deg, transparent 17deg 27deg); animation: rayonsLents 48s linear infinite; }
+.fonctionnement > * { position: relative; z-index: 1; }
+@keyframes rayonsLents { to { transform: rotate(360deg); } }
+.fonctionnement-entete { max-width: 45rem; margin: 0 auto clamp(2.5rem, 6vw, 4rem); text-align: center; padding: 0 1rem; }
+.fonctionnement-entete h2 { color: var(--texte-0); font-size: clamp(2rem, 5vw, 3.8rem); line-height: 1.05; letter-spacing: -.055em; font-weight: 500; margin: .5rem 0 1rem; }
+.fonctionnement-entete p { color: var(--texte-4); line-height: 1.7; max-width: 38rem; margin: auto; }
+.flux-chatpy { display: grid; grid-template-columns: minmax(0,1fr) 48px minmax(0,1fr) 48px minmax(0,1fr); align-items: center; max-width: 74rem; margin: auto; padding: 0 1rem; }
+.flux-etape { position: relative; min-height: 17rem; padding: clamp(1.1rem, 2.5vw, 2rem); overflow: hidden; border: 1px solid var(--bord); border-radius: 18px; background: color-mix(in srgb, var(--fond) 78%, transparent); box-shadow: 0 24px 70px -50px var(--ombre); transition: transform .45s var(--ressort), border-color .3s ease, background .3s ease; }
+.flux-etape:hover { transform: translateY(-7px); border-color: var(--accent); background: var(--fond-doux); }
+.flux-numero { position: absolute; right: 1.2rem; top: .7rem; font: 12px var(--font-mono); color: var(--texte-6); }
+.flux-icone { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--bord-fort); border-radius: 13px; color: var(--accent); background: var(--fond-champ); font-size: 1.55rem; margin-bottom: 1.4rem; box-shadow: 0 0 30px var(--lueur); animation: iconeFlot 4s ease-in-out infinite; }
+.flux-etape:nth-of-type(2) .flux-icone { animation-delay: .6s; }
+.flux-etape:nth-of-type(3) .flux-icone { animation-delay: 1.2s; }
+@keyframes iconeFlot { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.flux-etape h3 { margin: 0 0 .65rem; color: var(--texte-1); font-size: 1.05rem; font-weight: 500; }
+.flux-etape p { color: var(--texte-5); font-size: .88rem; line-height: 1.65; min-height: 4.3rem; }
+.flux-exemple { margin-top: 1rem; padding: .8rem; border: 1px solid var(--bord-faible); border-radius: 10px; background: var(--fond-champ); color: var(--texte-3); font: .73rem/1.55 var(--font-mono); }
+.flux-exemple--question::before { content: "Vous  /  "; color: var(--accent); }
+.flux-mots { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.1rem; }
+.flux-mots span { padding: .35rem .55rem; border-radius: 999px; background: var(--fond-appuye); color: var(--texte-3); font: .7rem var(--font-mono); animation: motPulse 3s ease-in-out infinite; }
+.flux-mots span:nth-child(2) { animation-delay: .35s; }.flux-mots span:nth-child(3) { animation-delay: .7s; }
+@keyframes motPulse { 0%,70%,100% { color: var(--texte-3); box-shadow: 0 0 0 transparent; } 35% { color: var(--accent); box-shadow: 0 0 18px var(--lueur); } }
+.flux-reponse { display: grid; grid-template-columns: 1fr auto; gap: .55rem; align-items: center; margin-top: 1.1rem; color: var(--texte-5); font-size: .72rem; }
+.flux-reponse strong { color: var(--accent); font: 1.2rem var(--font-mono); }
+.flux-barre { grid-column: 1 / -1; height: 4px; background: var(--fond-appuye); border-radius: 5px; overflow: hidden; }
+.flux-barre i { display: block; width: 94%; height: 100%; background: var(--accent); border-radius: inherit; transform-origin: left; animation: confiance 1.8s var(--ressort) both; }
+@keyframes confiance { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.flux-liaison { position: relative; height: 1px; background: var(--bord-fort); overflow: hidden; }
+.flux-liaison span { position: absolute; top: -1px; left: 0; width: 22px; height: 3px; border-radius: 4px; background: var(--accent); box-shadow: 0 0 12px var(--accent); animation: fluxVoyage 2.4s linear infinite; }
+.flux-liaison:nth-of-type(2) span { animation-delay: 1.2s; }
+@keyframes fluxVoyage { from { transform: translateX(-24px); } to { transform: translateX(52px); } }
+.fonctionnement-lien { display: flex; justify-content: center; align-items: center; gap: .7rem; width: fit-content; margin: 2.2rem auto 0; color: var(--texte-2); text-decoration: none; font-size: .9rem; transition: color .2s ease, gap .25s var(--ressort); }
+.fonctionnement-lien span { color: var(--accent); font-size: 1.2rem; }.fonctionnement-lien:hover { color: var(--accent); gap: 1rem; }
+
 .nav-cta {
   background: var(--accent);
   color: var(--accent-texte);
@@ -531,6 +614,7 @@ body {
   margin: 0 auto 2.5rem;
 }
 .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.demo-note { margin: 2rem auto .65rem; color: var(--texte-4); font-size: 11px; letter-spacing: .04em; }
 
 .btn-primary {
   background: var(--accent);
@@ -2182,6 +2266,15 @@ a.btn {
 @media (max-width: 700px) {
   .features-grid--four, .features-grid--three { grid-template-columns: 1fr; }
   .nav-links { gap: 1rem; }
+  .nav.menu-initialise .nav-links { display: none; }
+  .nav.menu-initialise.nav-menu-ouvert .nav-links { display: flex; }
+  .nav.menu-initialise .nav-menu-toggle { margin-left: auto; margin-right: .8rem; }
+  .flux-chatpy { grid-template-columns: 1fr; gap: .75rem; max-width: 34rem; }
+  .flux-etape { min-height: 0; }
+  .flux-etape p { min-height: 0; }
+  .flux-liaison { width: 1px; height: 24px; margin: auto; }
+  .flux-liaison span { top: 0; left: -1px; width: 3px; height: 18px; animation-name: fluxVoyageVertical; }
+  @keyframes fluxVoyageVertical { from { transform: translateY(-20px); } to { transform: translateY(28px); } }
   .signup-panel {
     top: 50%;
     left: 50%;
@@ -2191,6 +2284,7 @@ a.btn {
   .compte-menu { min-width: 13.5rem; }
   .reglage { flex-direction: column; align-items: flex-start; }
 }
+.navigation-verrouillee { overflow: hidden; }
 
 /* ============================================================
    Mouvement réduit

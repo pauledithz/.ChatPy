@@ -22,12 +22,18 @@
 
   <nav class="nav">
     <a class="nav-logo" href="/"><img class="nav-logo-img" src="ChatPY_logo.PNG" alt="" width="54" height="54"> ChatPy</a>
-    <div class="nav-links">
+    <div class="nav-links" id="navLinks">
       <a href="#features" data-i18n="nav.fonctionnalites">Fonctionnalités</a>
+      <a href="#fonctionnement" data-i18n="nav.fonctionnement">Explication</a>
       <a href="#docs" data-i18n="nav.docs">Docs</a>
       <a href="#tarifs" data-i18n="nav.tarifs">Tarifs</a>
       <a href="/chat" data-i18n="nav.chat">Chat</a>
     </div>
+    <button class="nav-menu-toggle" id="navMenuToggle" type="button" aria-expanded="false" aria-controls="navLinks"
+            aria-label="Ouvrir le menu" data-i18n-attr="aria-label:nav.menu_ouvrir">
+      <span class="nav-menu-icone" aria-hidden="true"><i></i><i></i></span>
+      <span id="navMenuLabel" data-i18n="nav.menu">Menu</span>
+    </button>
     <!-- nav-compte.js insère la bascule de thème, puis remplace ce bouton par
          le menu du compte si /api/moi signale quelqu'un de connecté. -->
     <div class="nav-compte" id="navCompte">
@@ -80,8 +86,8 @@
       <!-- data-i18n-html et non data-i18n : le <span> porte le dégradé et le
            <br> tient la coupure. Le balisage vient du catalogue, jamais du
            dehors. -->
-      <h1 data-i18n-html="accueil.h1">L'IA qui <span>comprend</span><br>vraiment vos besoins</h1>
-      <p data-i18n="accueil.accroche">ChatPy est un assistant intelligent conçu pour vous aider à penser, écrire, coder et créer — plus vite et mieux qu'avant.</p>
+      <h1 data-i18n-html="accueil.h1">L'Ia qui <span>comprend</span><br>vraiment vos besoins</h1>
+      <p data-i18n="accueil.accroche">ChatPy est un assistant intelligent conçu pour vous aider à penser, écrire, coder et créer — plus vite et mieux qu’avant.</p>
       <!-- data-label-connecte : libellé pris par script.js quand quelqu'un est
            déjà connecté. Sa clé de traduction voyage à côté, dans
            data-label-connecte-i18n, pour que le script traduise le libellé de
@@ -111,6 +117,37 @@
       </div>
     </section>
   </div>
+
+  <section class="fonctionnement" id="fonctionnement" aria-labelledby="fonctionnementTitre">
+    <div class="fonctionnement-entete">
+      <div class="section-label" data-i18n="accueil.fonctionnement_label">Sous le capot</div>
+      <h2 id="fonctionnementTitre" data-i18n="accueil.fonctionnement_titre">Une réponse en trois étapes</h2>
+      <p data-i18n="accueil.fonctionnement_intro">ChatPy n’interroge pas un service d’IA externe : il cherche dans sa FAQ locale et vous montre à quel point la question correspond.</p>
+    </div>
+    <div class="flux-chatpy" aria-label="Étapes du traitement d’une question">
+      <article class="flux-etape">
+        <span class="flux-numero">01</span><span class="flux-icone" aria-hidden="true">⌁</span>
+        <h3 data-i18n="accueil.etape1_titre">Votre question</h3>
+        <p data-i18n="accueil.etape1_texte">Vous écrivez naturellement, par exemple : « comment ajouter un élément à une liste ? »</p>
+        <div class="flux-exemple flux-exemple--question">comment ajouter un élément à une liste ?</div>
+      </article>
+      <div class="flux-liaison" aria-hidden="true"><span></span></div>
+      <article class="flux-etape">
+        <span class="flux-numero">02</span><span class="flux-icone" aria-hidden="true">⌕</span>
+        <h3 data-i18n="accueil.etape2_titre">Nettoyage et comparaison</h3>
+        <p data-i18n="accueil.etape2_texte">Le texte est normalisé (casse, accents, ponctuation), puis comparé aux formulations de la FAQ.</p>
+        <div class="flux-mots" aria-hidden="true"><span>ajouter</span><span>élément</span><span>liste</span></div>
+      </article>
+      <div class="flux-liaison" aria-hidden="true"><span></span></div>
+      <article class="flux-etape">
+        <span class="flux-numero">03</span><span class="flux-icone" aria-hidden="true">✓</span>
+        <h3 data-i18n="accueil.etape3_titre">Réponse et confiance</h3>
+        <p data-i18n="accueil.etape3_texte">ChatPy renvoie la réponse trouvée, un score de confiance et, si utile, des questions proches.</p>
+        <div class="flux-reponse"><span data-i18n="accueil.confiance">Correspondance</span><strong>94%</strong><span class="flux-barre"><i></i></span></div>
+      </article>
+    </div>
+    <a class="fonctionnement-lien" href="/chat" data-i18n="accueil.fonctionnement_cta">Essayer avec une question Python <span aria-hidden="true">↗</span></a>
+  </section>
 
   <!-- Le texte de chaque chiffre est la valeur finale : c'est lui qui s'affiche
        sans JavaScript ou en mouvement réduit. animations.js ne fait que le
