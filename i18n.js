@@ -60,6 +60,10 @@
     'nav.tarifs': ['Tarifs', 'Pricing', 'Precios', 'Preise', 'Prezzi', 'Preços'],
     'nav.connexion': ['Se connecter', 'Sign in', 'Iniciar sesión', 'Anmelden', 'Accedi', 'Entrar'],
     'nav.commencer': ['Commencer →', 'Get started →', 'Empezar →', 'Loslegen →', 'Inizia →', 'Começar →'],
+    'nav.fonctionnement': ['Comment ça marche', 'How it works', 'Cómo funciona', 'So funktioniert es', 'Come funziona', 'Como funciona'],
+    'nav.menu': ['Menu', 'Menu', 'Menú', 'Menü', 'Menu', 'Menu'],
+    'nav.menu_ouvrir': ['Ouvrir le menu', 'Open menu', 'Abrir menú', 'Menü öffnen', 'Apri menu', 'Abrir menu'],
+    'nav.menu_fermer': ['Fermer le menu', 'Close menu', 'Cerrar menú', 'Menü schließen', 'Chiudi menu', 'Fechar menu'],
     'nav.theme_clair': ['Passer au thème clair', 'Switch to light theme', 'Cambiar al tema claro', 'Zum hellen Design wechseln', 'Passa al tema chiaro', 'Mudar para o tema claro'],
     'nav.theme_sombre': ['Passer au thème sombre', 'Switch to dark theme', 'Cambiar al tema oscuro', 'Zum dunklen Design wechseln', 'Passa al tema scuro', 'Mudar para o tema escuro'],
     'nav.menu_compte': ['Menu du compte de {nom}', 'Account menu for {nom}', 'Menú de la cuenta de {nom}', 'Kontomenü von {nom}', 'Menu dell’account di {nom}', 'Menu da conta de {nom}'],
@@ -80,120 +84,161 @@
     // Le seul texte injecté en HTML : le <span> porte le dégradé du titre et le
     // <br> tient la coupure. Contenu écrit ici, jamais reçu de l'extérieur.
     'accueil.h1': [
-      'L’IA qui <span>comprend</span><br>vraiment vos besoins',
-      'The AI that <span>truly understands</span><br>what you need',
-      'La IA que <span>entiende</span><br>de verdad lo que necesitas',
-      'Die KI, die <span>wirklich versteht</span>,<br>was Sie brauchen',
-      'L’IA che <span>capisce</span><br>davvero ciò che ti serve',
-      'A IA que <span>entende</span><br>de verdade o que você precisa'
+      'Un chatbot Python qui <span>trouve</span><br>dans sa FAQ',
+      'A Python chatbot that <span>searches</span><br>its FAQ',
+      'Un chatbot de Python que <span>busca</span><br>en su FAQ',
+      'Ein Python-Chatbot, der in seiner FAQ <span>sucht</span>',
+      'Un chatbot Python che <span>cerca</span><br>nelle sue FAQ',
+      'Um chatbot Python que <span>busca</span><br>em sua FAQ'
     ],
     'accueil.accroche': [
-      'ChatPy est un assistant intelligent conçu pour vous aider à penser, écrire, coder et créer — plus vite et mieux qu’avant.',
-      'ChatPy is an intelligent assistant built to help you think, write, code and create — faster and better than before.',
-      'ChatPy es un asistente inteligente diseñado para ayudarte a pensar, escribir, programar y crear, más rápido y mejor que antes.',
-      'ChatPy ist ein intelligenter Assistent, der Ihnen hilft, zu denken, zu schreiben, zu programmieren und zu gestalten – schneller und besser als zuvor.',
-      'ChatPy è un assistente intelligente pensato per aiutarti a pensare, scrivere, programmare e creare, più rapidamente e meglio di prima.',
-      'O ChatPy é um assistente inteligente criado para ajudar você a pensar, escrever, programar e criar — mais rápido e melhor do que antes.'
+      'ChatPy compare votre question à son catalogue Python, répond si la correspondance est suffisante et indique son niveau de confiance.',
+      'ChatPy compares your question with its Python catalogue, answers when the match is strong enough and shows its confidence score.',
+      'ChatPy compara tu pregunta con su catálogo de Python, responde si la coincidencia es suficiente e indica su nivel de confianza.',
+      'ChatPy vergleicht Ihre Frage mit seinem Python-Katalog, antwortet bei ausreichender Übereinstimmung und zeigt den Vertrauenswert.',
+      'ChatPy confronta la tua domanda con il catalogo Python, risponde se la corrispondenza è sufficiente e ne indica l’affidabilità.',
+      'ChatPy compara sua pergunta com o catálogo de Python, responde quando a correspondência é suficiente e mostra o nível de confiança.'
     ],
+    'accueil.fonctionnement_label': ['Sous le capot', 'Under the hood', 'Por dentro', 'Ein Blick ins Innere', 'Come funziona', 'Por dentro'],
+    'accueil.fonctionnement_titre': ['Une réponse en trois étapes', 'An answer in three steps', 'Una respuesta en tres pasos', 'Eine Antwort in drei Schritten', 'Una risposta in tre passaggi', 'Uma resposta em três etapas'],
+    'accueil.fonctionnement_intro': [
+      'ChatPy n’interroge pas un service d’IA externe : il cherche dans sa FAQ locale et vous montre à quel point la question correspond.',
+      'ChatPy does not call an external AI service: it searches its local FAQ and shows how closely your question matches.',
+      'ChatPy no consulta un servicio de IA externo: busca en su FAQ local y muestra cuánto coincide tu pregunta.',
+      'ChatPy fragt keinen externen KI-Dienst ab: Es sucht in seiner lokalen FAQ und zeigt, wie gut Ihre Frage passt.',
+      'ChatPy non consulta un servizio di IA esterno: cerca nelle sue FAQ locali e mostra quanto la domanda corrisponde.',
+      'ChatPy não consulta um serviço externo de IA: pesquisa em sua FAQ local e mostra o quanto sua pergunta corresponde.'
+    ],
+    'accueil.etape1_titre': ['Votre question', 'Your question', 'Tu pregunta', 'Ihre Frage', 'La tua domanda', 'Sua pergunta'],
+    'accueil.etape1_texte': [
+      'Vous écrivez naturellement, par exemple : « comment ajouter un élément à une liste ? »',
+      'Ask in your own words, for example: “how do I add an item to a list?”',
+      'Escribe con tus propias palabras, por ejemplo: «¿cómo añado un elemento a una lista?»',
+      'Formulieren Sie frei, zum Beispiel: „Wie füge ich ein Element zu einer Liste hinzu?“',
+      'Scrivi con parole tue, ad esempio: «come aggiungo un elemento a una lista?»',
+      'Escreva com suas palavras, por exemplo: “como adiciono um item a uma lista?”'
+    ],
+    'accueil.etape2_titre': ['Nettoyage et comparaison', 'Normalize and compare', 'Normalización y comparación', 'Bereinigen und vergleichen', 'Normalizzazione e confronto', 'Normalização e comparação'],
+    'accueil.etape2_texte': [
+      'Le texte est normalisé (casse, accents, ponctuation), puis comparé aux formulations de la FAQ.',
+      'The text is normalized (case, accents, punctuation), then compared with FAQ wording.',
+      'El texto se normaliza (mayúsculas, acentos, puntuación) y se compara con las preguntas de la FAQ.',
+      'Der Text wird vereinheitlicht (Großschreibung, Akzente, Satzzeichen) und mit den FAQ-Formulierungen verglichen.',
+      'Il testo viene normalizzato (maiuscole, accenti, punteggiatura) e confrontato con le formulazioni delle FAQ.',
+      'O texto é normalizado (maiúsculas, acentos e pontuação) e comparado às perguntas da FAQ.'
+    ],
+    'accueil.etape3_titre': ['Réponse et confiance', 'Answer and confidence', 'Respuesta y confianza', 'Antwort und Sicherheit', 'Risposta e affidabilità', 'Resposta e confiança'],
+    'accueil.etape3_texte': [
+      'Si le score est suffisant, ChatPy renvoie la réponse, sa confiance et, si utile, des questions proches.',
+      'When the score is high enough, ChatPy returns the answer, its confidence and, when useful, related questions.',
+      'Si la puntuación es suficiente, ChatPy devuelve la respuesta, su confianza y, si sirve, preguntas relacionadas.',
+      'Bei ausreichendem Wert gibt ChatPy die Antwort, den Vertrauenswert und bei Bedarf ähnliche Fragen zurück.',
+      'Se il punteggio è sufficiente, ChatPy restituisce la risposta, l’affidabilità e, se utile, domande correlate.',
+      'Quando a pontuação é suficiente, ChatPy retorna a resposta, sua confiança e, quando útil, perguntas relacionadas.'
+    ],
+    'accueil.confiance': ['Exemple de correspondance', 'Sample match', 'Ejemplo de coincidencia', 'Beispiel für eine Übereinstimmung', 'Esempio di corrispondenza', 'Exemplo de correspondência'],
+    'accueil.fonctionnement_cta': ['Essayer avec une question Python', 'Try it with a Python question', 'Pruébalo con una pregunta de Python', 'Mit einer Python-Frage ausprobieren', 'Prova con una domanda Python', 'Experimente com uma pergunta de Python'],
     'accueil.essayer': ['Essayer gratuitement', 'Try it free', 'Probar gratis', 'Kostenlos testen', 'Prova gratis', 'Testar gratuitamente'],
     'accueil.ouvrir_chat': ['Ouvrir le chat →', 'Open the chat →', 'Abrir el chat →', 'Chat öffnen →', 'Apri la chat →', 'Abrir o chat →'],
     'accueil.demo': ['Voir la démo', 'Watch the demo', 'Ver la demo', 'Demo ansehen', 'Guarda la demo', 'Ver a demo'],
-    'accueil.stat_satisfaction': ['Satisfaction', 'Satisfaction', 'Satisfacción', 'Zufriedenheit', 'Soddisfazione', 'Satisfação'],
-    'accueil.stat_conversations': ['Conversations', 'Conversations', 'Conversaciones', 'Konversationen', 'Conversazioni', 'Conversas'],
-    'accueil.stat_temps': ['Temps de réponse', 'Response time', 'Tiempo de respuesta', 'Antwortzeit', 'Tempo di risposta', 'Tempo de resposta'],
-    'accueil.features_titre': ['Tout ce dont vous avez besoin', 'Everything you need', 'Todo lo que necesitas', 'Alles, was Sie brauchen', 'Tutto ciò che ti serve', 'Tudo o que você precisa'],
-    'accueil.feat1_titre': ['Raisonnement avancé', 'Advanced reasoning', 'Razonamiento avanzado', 'Fortgeschrittenes Denken', 'Ragionamento avanzato', 'Raciocínio avançado'],
+    'accueil.demo_note': ['Aperçu animé · exemple tiré de la FAQ', 'Animated preview · example from the FAQ', 'Vista animada · ejemplo de la FAQ', 'Animierte Vorschau · Beispiel aus der FAQ', 'Anteprima animata · esempio dalle FAQ', 'Prévia animada · exemplo da FAQ'],
+    'accueil.flux_label': ['Étapes du traitement d’une question', 'Question processing steps', 'Pasos de procesamiento de una pregunta', 'Schritte zur Verarbeitung einer Frage', 'Passaggi per elaborare una domanda', 'Etapas de processamento de uma pergunta'],
+    'accueil.stat_questions': ['Questions dans la FAQ', 'FAQ questions', 'Preguntas en la FAQ', 'FAQ-Fragen', 'Domande nelle FAQ', 'Perguntas na FAQ'],
+    'accueil.stat_categories': ['Catégories', 'Categories', 'Categorías', 'Kategorien', 'Categorie', 'Categorias'],
+    'accueil.stat_concepts': ['Concepts détaillés', 'Detailed concepts', 'Conceptos detallados', 'Ausführliche Konzepte', 'Concetti dettagliati', 'Conceitos detalhados'],
+    'accueil.features_titre': ['Des outils pour apprendre Python', 'Tools to learn Python', 'Herramientas para aprender Python', 'Werkzeuge zum Python-Lernen', 'Strumenti per imparare Python', 'Ferramentas para aprender Python'],
+    'accueil.feat1_titre': ['Questions proches', 'Related questions', 'Preguntas similares', 'Ähnliche Fragen', 'Domande simili', 'Perguntas relacionadas'],
     'accueil.feat1_texte': [
-      'ChatPy analyse et structure vos problèmes complexes avec clarté.',
-      'ChatPy analyses and structures your complex problems with clarity.',
-      'ChatPy analiza y estructura tus problemas complejos con claridad.',
-      'ChatPy analysiert und strukturiert Ihre komplexen Probleme klar und verständlich.',
-      'ChatPy analizza e struttura i tuoi problemi complessi con chiarezza.',
-      'O ChatPy analisa e estrutura seus problemas complexos com clareza.'
+      'Le moteur tolère les accents, la ponctuation et certaines fautes de frappe.',
+      'The matcher tolerates accents, punctuation and some typos.',
+      'El motor tolera acentos, puntuación y algunos errores tipográficos.',
+      'Die Suche toleriert Akzente, Satzzeichen und einige Tippfehler.',
+      'Il motore tollera accenti, punteggiatura e alcuni refusi.',
+      'O mecanismo tolera acentos, pontuação e alguns erros de digitação.'
     ],
-    'accueil.feat2_titre': ['Génération de code', 'Code generation', 'Generación de código', 'Code-Generierung', 'Generazione di codice', 'Geração de código'],
+    'accueil.feat2_titre': ['Aide Python détaillée', 'Detailed Python help', 'Ayuda detallada de Python', 'Ausführliche Python-Hilfe', 'Aiuto Python dettagliato', 'Ajuda detalhada de Python'],
     'accueil.feat2_texte': [
-      'Python, JS, SQL et plus — du code propre, commenté et expliqué.',
-      'Python, JS, SQL and more — clean code, commented and explained.',
-      'Python, JS, SQL y más: código limpio, comentado y explicado.',
-      'Python, JS, SQL und mehr – sauberer Code, kommentiert und erklärt.',
-      'Python, JS, SQL e altro: codice pulito, commentato e spiegato.',
-      'Python, JS, SQL e mais — código limpo, comentado e explicado.'
+      'Huit concepts sont expliqués progressivement, du niveau débutant à avancé.',
+      'Eight concepts are explained progressively, from beginner to advanced.',
+      'Ocho conceptos se explican paso a paso, de principiante a avanzado.',
+      'Acht Konzepte werden schrittweise vom Anfänger- bis zum Fortgeschrittenenniveau erklärt.',
+      'Otto concetti sono spiegati gradualmente, dal livello principiante a quello avanzato.',
+      'Oito conceitos são explicados progressivamente, do nível iniciante ao avançado.'
     ],
-    'accueil.feat3_titre': ['Rédaction intelligente', 'Smart writing', 'Redacción inteligente', 'Intelligentes Schreiben', 'Scrittura intelligente', 'Redação inteligente'],
+    'accueil.feat3_titre': ['Quiz interactif', 'Interactive quiz', 'Cuestionario interactivo', 'Interaktives Quiz', 'Quiz interattivo', 'Quiz interativo'],
     'accueil.feat3_texte': [
-      'Emails, rapports, articles — adapté à votre style et ton.',
-      'Emails, reports, articles — matched to your style and tone.',
-      'Correos, informes, artículos: adaptado a tu estilo y a tu tono.',
-      'E-Mails, Berichte, Artikel – passend zu Ihrem Stil und Ton.',
-      'Email, report, articoli: adattati al tuo stile e al tuo tono.',
-      'E-mails, relatórios, artigos — adaptados ao seu estilo e tom.'
+      'Révisez avec des questions tirées du catalogue et un score de similarité.',
+      'Practice with questions from the catalogue and a similarity score.',
+      'Repasa con preguntas del catálogo y una puntuación de similitud.',
+      'Üben Sie mit Fragen aus dem Katalog und einem Ähnlichkeitswert.',
+      'Ripassa con domande dal catalogo e un punteggio di similarità.',
+      'Pratique com perguntas do catálogo e uma pontuação de similaridade.'
     ],
-    'accueil.feat4_titre': ['Mémoire contextuelle', 'Contextual memory', 'Memoria contextual', 'Kontextbezogenes Gedächtnis', 'Memoria contestuale', 'Memória contextual'],
+    'accueil.feat4_titre': ['Historique conservé', 'Saved history', 'Historial guardado', 'Gespeicherter Verlauf', 'Cronologia salvata', 'Histórico salvo'],
     'accueil.feat4_texte': [
-      'ChatPy se souvient du fil de votre conversation pour des réponses cohérentes.',
-      'ChatPy remembers the thread of your conversation, for answers that stay consistent.',
-      'ChatPy recuerda el hilo de tu conversación para dar respuestas coherentes.',
-      'ChatPy merkt sich den Verlauf Ihrer Unterhaltung – für stimmige Antworten.',
-      'ChatPy ricorda il filo della conversazione, per risposte coerenti.',
-      'O ChatPy lembra o fio da sua conversa para dar respostas coerentes.'
+      'Retrouvez vos échanges précédents dans l’historique de conversation.',
+      'Find previous exchanges in your conversation history.',
+      'Encuentra tus intercambios anteriores en el historial.',
+      'Finden Sie frühere Nachrichten im Gesprächsverlauf wieder.',
+      'Ritrova gli scambi precedenti nella cronologia della conversazione.',
+      'Encontre as conversas anteriores no histórico.'
     ],
     'accueil.docs_label': ['Documentation', 'Documentation', 'Documentación', 'Dokumentation', 'Documentazione', 'Documentação'],
     'accueil.docs_titre': ['Guide rapide pour commencer', 'A quick guide to get started', 'Guía rápida para empezar', 'Kurzanleitung für den Einstieg', 'Guida rapida per iniziare', 'Guia rápido para começar'],
-    'accueil.doc1_titre': ['Créer un compte', 'Create an account', 'Crear una cuenta', 'Konto erstellen', 'Crea un account', 'Criar uma conta'],
+    'accueil.doc1_titre': ['Choisir un sujet', 'Choose a topic', 'Elige un tema', 'Thema auswählen', 'Scegli un argomento', 'Escolha um tópico'],
     'accueil.doc1_texte': [
-      'Inscrivez-vous en moins d’une minute et configurez votre profil.',
-      'Sign up in under a minute and set up your profile.',
-      'Regístrate en menos de un minuto y configura tu perfil.',
-      'Melden Sie sich in weniger als einer Minute an und richten Sie Ihr Profil ein.',
-      'Iscriviti in meno di un minuto e configura il tuo profilo.',
-      'Cadastre-se em menos de um minuto e configure seu perfil.'
+      'Parcourez les questions avec « liste » ou cherchez un mot avec « cherche ».',
+      'Browse with “liste” or search for a word with “cherche”.',
+      'Explora con «liste» o busca una palabra con «cherche».',
+      'Durchsuchen Sie mit „liste“ oder suchen Sie ein Wort mit „cherche“.',
+      'Sfoglia con «liste» o cerca una parola con «cherche».',
+      'Navegue com “liste” ou pesquise uma palavra com “cherche”.'
     ],
-    'accueil.doc2_titre': ['Lancer une conversation', 'Start a conversation', 'Iniciar una conversación', 'Unterhaltung starten', 'Avvia una conversazione', 'Iniciar uma conversa'],
+    'accueil.doc2_titre': ['Poser une question', 'Ask a question', 'Haz una pregunta', 'Eine Frage stellen', 'Fai una domanda', 'Faça uma pergunta'],
     'accueil.doc2_texte': [
-      'Posez une question, générez du code ou demandez un plan détaillé.',
-      'Ask a question, generate code or request a detailed outline.',
-      'Haz una pregunta, genera código o pide un plan detallado.',
-      'Stellen Sie eine Frage, erzeugen Sie Code oder bitten Sie um einen ausführlichen Plan.',
-      'Fai una domanda, genera codice o chiedi un piano dettagliato.',
-      'Faça uma pergunta, gere código ou peça um plano detalhado.'
+      'Demandez en français et consultez la réponse ainsi que le score affiché.',
+      'Ask in French and review the answer along with its displayed score.',
+      'Pregunta en francés y consulta la respuesta y su puntuación.',
+      'Fragen Sie auf Französisch und sehen Sie die Antwort samt angezeigtem Wert.',
+      'Chiedi in francese e consulta la risposta con il punteggio mostrato.',
+      'Pergunte em francês e confira a resposta e a pontuação exibida.'
     ],
-    'accueil.doc3_titre': ['Exporter vos résultats', 'Export your results', 'Exportar tus resultados', 'Ergebnisse exportieren', 'Esporta i risultati', 'Exportar seus resultados'],
+    'accueil.doc3_titre': ['Approfondir ou réviser', 'Explore or practice', 'Profundiza o repasa', 'Vertiefen oder üben', 'Approfondisci o ripassa', 'Aprofunde ou pratique'],
     'accueil.doc3_texte': [
-      'Sauvegardez vos réponses, snippets et idées pour votre workflow.',
-      'Save your answers, snippets and ideas for your workflow.',
-      'Guarda tus respuestas, fragmentos de código e ideas para tu flujo de trabajo.',
-      'Speichern Sie Antworten, Snippets und Ideen für Ihren Workflow.',
-      'Salva risposte, snippet e idee per il tuo flusso di lavoro.',
-      'Salve suas respostas, trechos de código e ideias para o seu fluxo de trabalho.'
+      'Essayez « aide boucle » pour un concept détaillé ou « quiz » pour vous entraîner.',
+      'Try “aide boucle” for a detailed concept or “quiz” to practice.',
+      'Prueba «aide boucle» para ver un concepto detallado o «quiz» para practicar.',
+      'Probieren Sie „aide boucle“ für ein Konzept oder „quiz“ zum Üben.',
+      'Prova «aide boucle» per un concetto dettagliato o «quiz» per esercitarti.',
+      'Experimente “aide boucle” para ver um conceito detalhado ou “quiz” para praticar.'
     ],
     'accueil.cta_titre': ['Prêt à essayer ChatPy ?', 'Ready to try ChatPy?', '¿Listo para probar ChatPy?', 'Bereit, ChatPy auszuprobieren?', 'Pronto a provare ChatPy?', 'Pronto para experimentar o ChatPy?'],
     'accueil.cta_texte': [
-      'Rejoignez des milliers d’utilisateurs qui pensent déjà plus vite.',
-      'Join the thousands of users who already think faster.',
-      'Únete a miles de usuarios que ya piensan más rápido.',
-      'Schließen Sie sich Tausenden an, die bereits schneller denken.',
-      'Unisciti a migliaia di utenti che pensano già più velocemente.',
-      'Junte-se a milhares de pessoas que já pensam mais rápido.'
+      'Explorez la FAQ, demandez une explication ou lancez un quiz Python.',
+      'Explore the FAQ, ask for an explanation or start a Python quiz.',
+      'Explora la FAQ, pide una explicación o inicia un cuestionario de Python.',
+      'Entdecken Sie die FAQ, fragen Sie nach einer Erklärung oder starten Sie ein Python-Quiz.',
+      'Esplora le FAQ, chiedi una spiegazione o avvia un quiz Python.',
+      'Explore a FAQ, peça uma explicação ou comece um quiz de Python.'
     ],
     'accueil.cta_bouton': ['Créer un compte gratuit →', 'Create a free account →', 'Crear una cuenta gratis →', 'Kostenloses Konto erstellen →', 'Crea un account gratuito →', 'Criar uma conta grátis →'],
 
     // ── Démonstration animée du hero (script.js) ────────────────────────────
     'demo.q1': [
-      'Peux-tu m’expliquer comment fonctionne une API REST ?',
-      'Can you explain how a REST API works?',
-      '¿Puedes explicarme cómo funciona una API REST?',
-      'Kannst du mir erklären, wie eine REST-API funktioniert?',
-      'Puoi spiegarmi come funziona un’API REST?',
-      'Você pode me explicar como funciona uma API REST?'
+      'comment ajouter un élément à une liste',
+      'comment ajouter un élément à une liste',
+      'comment ajouter un élément à une liste',
+      'comment ajouter un élément à une liste',
+      'comment ajouter un élément à une liste',
+      'comment ajouter un élément à une liste'
     ],
     'demo.r1': [
-      'Bien sûr ! Une API REST permet à deux applications de communiquer via HTTP. Tu envoies une requête (GET, POST, PUT…) à une URL, et le serveur te renvoie une réponse en JSON. C’est la base du web moderne. ✦',
-      'Of course! A REST API lets two applications talk over HTTP. You send a request (GET, POST, PUT…) to a URL, and the server sends back a JSON response. It is the backbone of the modern web. ✦',
-      '¡Claro! Una API REST permite que dos aplicaciones se comuniquen por HTTP. Envías una petición (GET, POST, PUT…) a una URL y el servidor te devuelve una respuesta en JSON. Es la base de la web moderna. ✦',
-      'Klar! Eine REST-API lässt zwei Anwendungen über HTTP miteinander sprechen. Du schickst eine Anfrage (GET, POST, PUT …) an eine URL, und der Server antwortet mit JSON. Das ist die Grundlage des modernen Webs. ✦',
-      'Certo! Un’API REST permette a due applicazioni di comunicare via HTTP. Invii una richiesta (GET, POST, PUT…) a un URL e il server ti risponde in JSON. È la base del web moderno. ✦',
-      'Claro! Uma API REST permite que dois aplicativos conversem por HTTP. Você envia uma requisição (GET, POST, PUT…) para uma URL e o servidor devolve uma resposta em JSON. É a base da web moderna. ✦'
+      'Utilisez append(). Exemple : ma_liste.append(4)',
+      'Utilisez append(). Exemple : ma_liste.append(4)',
+      'Utilisez append(). Exemple : ma_liste.append(4)',
+      'Utilisez append(). Exemple : ma_liste.append(4)',
+      'Utilisez append(). Exemple : ma_liste.append(4)',
+      'Utilisez append(). Exemple : ma_liste.append(4)'
     ],
     'demo.q2': [
       'Génère-moi un script Python pour lire un fichier CSV.',

@@ -9,8 +9,8 @@
 
    Deux réglages coupent tout : prefers-reduced-motion du système, et le choix
    « animations réduites » de /compte. Les deux sont consultés ici *et* dans le
-   CSS, parce que ce script fait des choses que le CSS ne peut pas annuler
-   (compter des nombres, par exemple).
+   CSS : le script n'ajoute pas les classes de révélation quand le mouvement
+   est réduit, ce qui évite de masquer le contenu avant de l'afficher.
    ========================================================================== */
 
 (function () {
@@ -32,6 +32,7 @@
   // demi-seconde de trop).
   var GROUPES = [
     { conteneur: '.stats', cibles: '.stat', pas: 0.09 },
+    { conteneur: '.fonctionnement', cibles: '.fonctionnement-entete > *, .flux-etape, .flux-liaison, .fonctionnement-lien', pas: 0.08 },
     { conteneur: '.features', cibles: '.section-label, .section-title', pas: 0.08 },
     { conteneur: '.features', cibles: '.feat-card', pas: 0.07 },
     { conteneur: '.cta-section', cibles: 'h2, p, .btn-primary', pas: 0.09 }
@@ -46,7 +47,6 @@
         // Une fois révélé, un élément n'a plus rien à dire : on arrête de
         // l'observer plutôt que de repayer le coût à chaque défilement.
         observateur.unobserve(entree.target);
-        lancerCompteur(entree.target);
       });
     }, {
       threshold: 0.15,
@@ -70,47 +70,7 @@
     });
   }
 
-  // ── 2. Compteurs de statistiques ──────────────────────────────────────────
-  // Le HTML porte déjà la valeur finale en texte : c'est elle qui s'affiche si
-  // ce script ne tourne pas, ou si le mouvement est réduit.
-
-  function formater(valeur, decimales, suffixe) {
-    return valeur.toFixed(decimales) + suffixe;
-  }
-
-  function lancerCompteur(element) {
-    var champs = element.matches('[data-compteur]')
-      ? [element]
-      : element.querySelectorAll('[data-compteur]');
-
-    Array.prototype.forEach.call(champs, function (champ) {
-      if (champ.dataset.compte === 'fait') return;
-      champ.dataset.compte = 'fait';
-
-      var cible = parseFloat(champ.dataset.compteur);
-      if (isNaN(cible)) return;
-      var decimales = parseInt(champ.dataset.decimales || '0', 10);
-      var suffixe = champ.dataset.suffixe || '';
-      var duree = 1400;
-      var depart = null;
-
-      function etape(horodatage) {
-        if (depart === null) depart = horodatage;
-        var avancee = Math.min((horodatage - depart) / duree, 1);
-        // Décélération cubique : le nombre part vite puis se pose, ce qui rend
-        // la valeur finale lisible au lieu de s'arrêter net.
-        var douce = 1 - Math.pow(1 - avancee, 3);
-        champ.textContent = formater(cible * douce, decimales, suffixe);
-        if (avancee < 1) requestAnimationFrame(etape);
-        else champ.textContent = formater(cible, decimales, suffixe);
-      }
-
-      champ.textContent = formater(0, decimales, suffixe);
-      requestAnimationFrame(etape);
-    });
-  }
-
-  // ── 3. Halo qui suit le curseur sur les cartes ────────────────────────────
+  // ── 2. Halo qui suit le curseur sur les cartes ────────────────────────────
   // Écouteur unique par grille plutôt qu'un par carte : le survol d'une grille
   // de huit cartes ne doit pas coûter huit abonnements.
 
@@ -126,7 +86,7 @@
     });
   }
 
-  // ── 4. Barre de navigation qui se resserre ────────────────────────────────
+  // ── 3. Barre de navigation qui se resserre ────────────────────────────────
 
   function navAuDefilement() {
     var nav = document.querySelector('.nav');
@@ -149,6 +109,62 @@
     evaluer();
   }
 
+  // Menu plein écran : clavier, Escape et fermeture après navigation sont
+  // traités ici pour que le décor animé reste un vrai menu accessible.
+  function menuNavigation() {
+    var nav = document.querySelector('.nav');
+    var bouton = document.getElementById('navMenuToggle');
+    var liens = document.getElementById('navLinks');
+    var libelle = document.getElementById('navMenuLabel');
+    if (!nav || !bouton || !liens || !libelle) return;
+
+    function texte(cle) {
+      return window.ChatPyI18n ? window.ChatPyI18n.t(cle) : (cle === 'nav.menu_fermer' ? 'Fermer' : 'Menu');
+    }
+    function fermer(rendreFocus) {
+      nav.classList.remove('nav-menu-ouvert');
+      bouton.setAttribute('aria-expanded', 'false');
+      bouton.setAttribute('aria-label', texte('nav.menu_ouvrir'));
+      libelle.textContent = texte('nav.menu');
+      document.body.classList.remove('navigation-verrouillee');
+      if (rendreFocus) bouton.focus();
+    }
+    function basculer() {
+      var ouvert = !nav.classList.contains('nav-menu-ouvert');
+      nav.classList.toggle('nav-menu-ouvert', ouvert);
+      bouton.setAttribute('aria-expanded', String(ouvert));
+      bouton.setAttribute('aria-label', texte(ouvert ? 'nav.menu_fermer' : 'nav.menu_ouvrir'));
+      libelle.textContent = texte(ouvert ? 'nav.menu_fermer' : 'nav.menu');
+      document.body.classList.toggle('navigation-verrouillee', ouvert);
+      if (ouvert) liens.querySelector('a')?.focus();
+    }
+
+    nav.classList.add('menu-initialise');
+    bouton.addEventListener('click', basculer);
+    liens.addEventListener('click', function (event) {
+      if (event.target === liens) fermer(false);
+      if (event.target.closest('a')) fermer(false);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && nav.classList.contains('nav-menu-ouvert')) fermer(true);
+      if (event.key === 'Tab' && nav.classList.contains('nav-menu-ouvert')) {
+        var ancres = liens.querySelectorAll('a');
+        if (event.shiftKey && document.activeElement === ancres[0]) {
+          event.preventDefault();
+          ancres[ancres.length - 1].focus();
+        } else if (!event.shiftKey && document.activeElement === bouton) {
+          event.preventDefault();
+          ancres[0].focus();
+        }
+      }
+    });
+    document.addEventListener('chatpy:langue', function () {
+      var ouvert = nav.classList.contains('nav-menu-ouvert');
+      bouton.setAttribute('aria-label', texte(ouvert ? 'nav.menu_fermer' : 'nav.menu_ouvrir'));
+      libelle.textContent = texte(ouvert ? 'nav.menu_fermer' : 'nav.menu');
+    });
+  }
+
   // L'entrée en cascade du hero est volontairement absente d'ici : elle est
   // écrite en CSS (.hero > *), parce que ce script tourne au DOMContentLoaded,
   // soit potentiellement après la première peinture — le hero clignoterait.
@@ -159,9 +175,7 @@
     preparerRevelations();
     suivreCurseur();
     navAuDefilement();
-    // Sans observateur (ou en mouvement réduit) les compteurs ne seraient
-    // jamais déclenchés : on affiche directement la valeur finale, déjà
-    // présente dans le HTML — il n'y a donc rien à faire.
+    menuNavigation();
   }
 
   if (document.readyState === 'loading') {
