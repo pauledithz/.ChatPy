@@ -69,6 +69,16 @@ class TestMatchingFAQ(unittest.TestCase):
             self.assertLess(confiance, 70)
             self.assertIn("D'autres réponses possibles", reponse)
 
+    def test_synonyme_enlever_ne_matche_pas_ajouter(self):
+        reponse = chatpy.chatbot_response("comment enlever un élément dans une liste")
+        self.assertIn("remove()", reponse)
+        self.assertNotIn("append()", reponse)
+
+    def test_synonyme_retirer_matche_supprimer(self):
+        message = "comment retirer un élément d'une liste"
+        scores = chatpy._scanner_faq(chatpy.normaliser_texte(message))
+        self.assertEqual(scores[0][0], "comment supprimer un élément d'une liste")
+
     def test_salutation(self):
         self.assertIn("Bonjour", chatpy.chatbot_response("bonjour"))
 
