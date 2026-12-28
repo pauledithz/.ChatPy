@@ -18,6 +18,7 @@ chatpy.db, qui contient de vrais comptes.
 """
 
 import json
+import hashlib
 import os
 import sqlite3
 import sys
@@ -25,8 +26,6 @@ import unittest
 from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-from werkzeug.security import generate_password_hash
 
 import base_donnees as bdd
 import comptes
@@ -139,7 +138,8 @@ class TestInscription(BaseTemporaire):
         self.assertNotIn(MOT_DE_PASSE.encode(), octets)
 
         empreinte = self.lignes()[0]["empreinte"]
-        self.assertTrue(empreinte.startswith("scrypt:"))
+        methode_attendue = "scrypt:" if callable(getattr(hashlib, "scrypt", None)) else "pbkdf2:sha256:600000$"
+        self.assertTrue(empreinte.startswith(methode_attendue))
         self.assertNotIn(MOT_DE_PASSE, empreinte)
 
     def test_deux_inscriptions_a_la_meme_adresse_sont_refusees(self):
@@ -257,7 +257,7 @@ class TestRepriseDeLAncienJson(BaseTemporaire):
         donnees = json.loads(json.dumps(contenu if contenu is not None else self.ANCIEN))
         for compte in donnees.values():
             if isinstance(compte, dict) and "empreinte" not in compte:
-                compte["empreinte"] = generate_password_hash(MOT_DE_PASSE)
+                compte["empreinte"] = comptes._generer_empreinte(MOT_DE_PASSE)
         with open(self.json_herite, "w", encoding="utf-8") as f:
             json.dump(donnees, f)
 
