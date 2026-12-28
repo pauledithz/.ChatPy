@@ -20,10 +20,10 @@ qui a remplacé l'ancien `comptes.json` — repris automatiquement au premier
 démarrage. Ce module ne décide plus *où* écrire, seulement *quoi* : validation,
 empreinte du mot de passe, limitation des tentatives.
 
-Ce qui y est enregistré est une empreinte scrypt, jamais un mot de passe en
-clair : on peut vérifier qu'un mot de passe correspond, jamais le relire. La
-base n'est ni servie par le web (absente de FICHIERS_PUBLICS) ni committée
-(elle est dans .gitignore).
+Ce qui y est enregistré est une empreinte salée, jamais un mot de passe en
+clair : scrypt quand le Python le fournit, PBKDF2-SHA256 sinon. On peut vérifier
+qu'un mot de passe correspond, jamais le relire. La base n'est ni servie par le
+web (absente de FICHIERS_PUBLICS) ni committée (elle est dans .gitignore).
 """
 
 import re
@@ -31,6 +31,7 @@ import secrets
 import threading
 import time
 import sqlite3
+import hashlib
 
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -39,12 +40,26 @@ import base_donnees as bdd
 _verrou = threading.Lock()
 
 MIN_MOT_DE_PASSE = 8
-# Borne haute autant que basse : scrypt sur une chaîne de plusieurs mégaoctets
-# occuperait le serveur de longues secondes, une seule requête suffirait à le
-# mettre à genoux.
+# Borne haute autant que basse : calculer une empreinte sur une chaîne de
+# plusieurs mégaoctets occuperait le serveur de longues secondes; une seule
+# requête suffirait à le mettre à genoux.
 MAX_MOT_DE_PASSE = 200
 MAX_EMAIL = 254
 MAX_NOM = 60
+
+
+def _generer_empreinte(mot_de_passe):
+    """Hache le mot de passe avec l'algorithme disponible sur ce Python.
+
+    Certaines distributions Python, dont le Python 3.9 fourni avec les outils
+    de ligne de commande macOS, n'exposent pas hashlib.scrypt. Werkzeug choisit
+    pourtant scrypt par défaut et échoue alors avec AttributeError. PBKDF2-SHA256
+    reste disponible dans hashlib et Werkzeug sur ces installations.
+    Le nom de méthode est stocké dans l'empreinte : check_password_hash choisit
+    automatiquement l'algorithme correspondant à chaque compte.
+    """
+    methode = "scrypt" if callable(getattr(hashlib, "scrypt", None)) else "pbkdf2:sha256:600000"
+    return generate_password_hash(mot_de_passe, method=methode)
 
 # Volontairement permissif : la seule validation d'adresse qui vaille est
 # l'envoi d'un message, et il n'y en a pas ici. On écarte les fautes de frappe
@@ -178,13 +193,13 @@ def _empreinte_factice():
     """Empreinte jetable, comparée quand l'adresse est inconnue.
 
     Sans elle, une adresse sans compte répondrait instantanément là où une
-    adresse existante prendrait le temps d'un scrypt : le simple chronométrage
+    adresse existante prendrait le temps d'un hachage : le simple chronométrage
     dirait qui est inscrit. Calculée à la première demande, pour ne pas ajouter
     ce coût à chaque import du module.
     """
     global _FACTICE
     if _FACTICE is None:
-        _FACTICE = generate_password_hash("aucun compte a cette adresse")
+        _FACTICE = _generer_empreinte("aucun compte a cette adresse")
     return _FACTICE
 
 
@@ -259,10 +274,10 @@ def creer(email, mot_de_passe, confirmation=None, nom=None, langue=LANGUE_DEFAUT
         "nom": valeurs["nom"],
         "email": valeurs["email"],
     }
-    # L'empreinte est calculée hors de toute transaction : scrypt prend quelques
-    # dizaines de millisecondes, et les passer à tenir la base verrouillée
-    # bloquerait toutes les autres connexions pendant ce temps.
-    empreinte = generate_password_hash(valeurs["mot_de_passe"])
+    # L'empreinte est calculée hors de toute transaction : le calcul prend un
+    # peu de temps, et garder la base verrouillée pendant ce temps bloquerait
+    # les autres écritures.
+    empreinte = _generer_empreinte(valeurs["mot_de_passe"])
 
     if not bdd.creer_compte_local(compte["id"], compte["nom"], compte["email"], empreinte):
         # Cet aveu permet d'apprendre qu'une adresse est inscrite. Le taire
@@ -313,7 +328,13 @@ def verifier(email, mot_de_passe, langue=LANGUE_DEFAUT):
         # Même sur une adresse inconnue, on paie le prix d'une vérification :
         # voir _empreinte_factice().
         empreinte = compte["empreinte"] if compte else _empreinte_factice()
-        valide = check_password_hash(empreinte, mot_de_passe) and compte is not None
+        try:
+            valide = check_password_hash(empreinte, mot_de_passe) and compte is not None
+        except (AttributeError, TypeError, ValueError):
+            # Une ancienne empreinte scrypt ne peut pas être vérifiée par un
+            # Python compilé sans hashlib.scrypt. Cela ne doit pas faire tomber
+            # la route de connexion en erreur 500.
+            valide = False
 
         if not valide:
             _noter_echec(email)

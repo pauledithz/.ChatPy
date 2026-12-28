@@ -1400,6 +1400,26 @@ body {
   stroke: currentColor;
 }
 
+.bouton-visibilite {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  height: 40px;
+  margin-right: 5px;
+  padding: 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--texte-4);
+  cursor: pointer;
+}
+.bouton-visibilite:hover,
+.bouton-visibilite:focus-visible { color: var(--texte-1); background: var(--fond); }
+.bouton-visibilite:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.bouton-visibilite svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.bouton-visibilite svg path,
+.bouton-visibilite svg circle { fill: none; stroke: currentColor; }
+
 /* Champs présents à l'inscription seulement. */
 .form--connexion .champ-inscription { display: none; }
 

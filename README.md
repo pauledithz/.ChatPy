@@ -64,7 +64,7 @@ Deux limites assumées, dues à l'absence de serveur d'envoi d'emails : **les ad
 
 Dans une base **SQLite**, `chatpy.db`, créée toute seule au premier démarrage (module `base_donnees.py`, schéma dans `schema.sql`). Une ligne par personne connectée, quel que soit son moyen de connexion : nom, email, fournisseur (`local` / `google` / `github`), date de création, date de dernière connexion et nombre de passages.
 
-**Le mot de passe n'y est jamais écrit en clair** : seule y figure son empreinte scrypt, qui permet de vérifier un mot de passe sans jamais pouvoir le relire. Les comptes Google et GitHub n'ont même pas d'empreinte — leur mot de passe reste chez eux. La base est en `chmod 600`, ignorée par git, et jamais servie par le web.
+**Le mot de passe n'y est jamais écrit en clair** : seule y figure une empreinte salée, scrypt si le Python le prend en charge, sinon PBKDF2-SHA256. Elle permet de vérifier un mot de passe sans jamais pouvoir le relire. Les comptes Google et GitHub n'ont même pas d'empreinte — leur mot de passe reste chez eux. La base est en `chmod 600`, ignorée par git, et jamais servie par le web.
 
 Pour voir qui s'est inscrit :
 

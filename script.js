@@ -332,6 +332,18 @@ const lienOubli = document.getElementById('lienOubli');
 const signupSubtitle = document.getElementById('signupSubtitle');
 const signupTitle = document.getElementById('signupTitle');
 
+document.querySelectorAll('.bouton-visibilite').forEach((bouton) => {
+  bouton.addEventListener('click', () => {
+    const champ = document.getElementById(bouton.dataset.champ);
+    if (!champ) return;
+    const visible = champ.type === 'password';
+    champ.type = visible ? 'text' : 'password';
+    bouton.setAttribute('aria-pressed', String(visible));
+    bouton.setAttribute('aria-label', visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+    champ.focus();
+  });
+});
+
 let modeInscription = false;
 
 function afficherMessage(texte, succes = false) {
