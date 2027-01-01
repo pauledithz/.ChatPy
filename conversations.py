@@ -27,7 +27,10 @@ import time
 import ia_en_python as ia
 
 _DIR = os.path.dirname(os.path.abspath(__file__))
-CONVERSATIONS_FILE = os.path.join(_DIR, "conversations.json")
+CONVERSATIONS_FILE = os.environ.get(
+    "CHATPY_CONVERSATIONS",
+    os.path.join(_DIR, "conversations.json"),
+)
 
 # Le fichier entier est relu et réécrit à chaque enregistrement — même stratégie
 # que le journal des lacunes. C'est simple et sûr tant qu'il reste petit, d'où
