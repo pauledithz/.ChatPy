@@ -367,6 +367,9 @@ def auth_inscription():
     if erreur:
         return erreur
 
+    if corps.get("conditions_acceptees") is not True:
+        return jsonify({"error": "Vous devez accepter les conditions d’utilisation pour créer un compte."}), 400
+
     utilisateur, motif = comptes.creer(
         corps.get("email"),
         corps.get("mot_de_passe"),
@@ -425,6 +428,11 @@ def api_moi():
             "oauth_disponible": OAUTH_CONFIGURE,
         })
     else:
+        if not bdd.compte_existe(utilisateur.get("fournisseur", ""), utilisateur.get("id", "")):
+            session.clear()
+            response = jsonify({"connecte": False, "oauth_disponible": OAUTH_CONFIGURE})
+            response.headers["Cache-Control"] = "no-store"
+            return response
         response = jsonify({
             "connecte": True,
             "oauth_disponible": True,
@@ -432,6 +440,56 @@ def api_moi():
         })
     response.headers["Cache-Control"] = "no-store"
     return response
+
+
+@app.route("/api/compte/mot-de-passe", methods=["POST"])
+def api_compte_mot_de_passe():
+    utilisateur = session.get("utilisateur")
+    if not utilisateur:
+        return jsonify({"error": "Connexion requise."}), 401
+    corps, erreur = _corps_json()
+    if erreur:
+        return erreur
+    motif = comptes.changer_mot_de_passe(
+        utilisateur.get("id"), corps.get("actuel"), corps.get("nouveau"),
+        corps.get("confirmation"), corps.get("langue"),
+    )
+    if motif:
+        return jsonify({"error": motif}), 400
+    return jsonify({"ok": True})
+
+
+@app.route("/api/compte/export", methods=["GET"])
+def api_compte_exporter():
+    utilisateur = session.get("utilisateur")
+    if not utilisateur:
+        return jsonify({"error": "Connexion requise."}), 401
+    cle = conv.cle_utilisateur(utilisateur)
+    reponse = jsonify({"conversations": conv.exporter(cle)})
+    reponse.headers["Content-Disposition"] = 'attachment; filename="chatpy-conversations.json"'
+    reponse.headers["Cache-Control"] = "no-store"
+    return reponse
+
+
+@app.route("/api/compte", methods=["DELETE"])
+def api_compte_supprimer():
+    utilisateur = session.get("utilisateur")
+    if not utilisateur:
+        return jsonify({"error": "Connexion requise."}), 401
+    corps, erreur = _corps_json()
+    if erreur:
+        return erreur
+    if corps.get("confirmation") != "SUPPRIMER":
+        return jsonify({"error": "Saisissez SUPPRIMER pour confirmer."}), 400
+    fournisseur = utilisateur.get("fournisseur", "")
+    identifiant = utilisateur.get("id", "")
+    if fournisseur == "local" and not comptes.mot_de_passe_correspond(
+            identifiant, corps.get("mot_de_passe")):
+        return jsonify({"error": "Le mot de passe actuel est incorrect."}), 403
+    conv.supprimer_toutes(conv.cle_utilisateur(utilisateur))
+    bdd.supprimer_compte(fournisseur, identifiant)
+    session.clear()
+    return jsonify({"ok": True, "redirection": "/"})
 
 
 @app.route("/chat")
@@ -619,6 +677,9 @@ def _cle_ou_401():
     """
     utilisateur = session.get("utilisateur")
     if not utilisateur:
+        return None, (jsonify({"error": "Connexion requise."}), 401)
+    if not bdd.compte_existe(utilisateur.get("fournisseur", ""), utilisateur.get("id", "")):
+        session.clear()
         return None, (jsonify({"error": "Connexion requise."}), 401)
     return conv.cle_utilisateur(utilisateur), None
 

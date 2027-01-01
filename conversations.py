@@ -219,6 +219,12 @@ def obtenir(cle, identifiant):
     return None
 
 
+def exporter(cle):
+    """Copie les conversations d'un compte sous le verrou du magasin JSON."""
+    with _verrou:
+        return list(_charger().get(cle, []))
+
+
 # ── Écriture ────────────────────────────────────────────────────────────────
 # Chaque mutation relit le fichier sous verrou juste avant d'écrire : un autre
 # onglet a pu enregistrer entre-temps, et son travail ne doit pas disparaître.
@@ -273,3 +279,11 @@ def supprimer(cle, identifiant):
         donnees[cle] = restantes
         ia._ecrire_json_atomique(CONVERSATIONS_FILE, donnees)
         return True
+
+
+def supprimer_toutes(cle):
+    """Efface les conversations archivées d'un compte supprimé."""
+    with _verrou:
+        donnees = _charger()
+        donnees.pop(cle, None)
+        ia._ecrire_json_atomique(CONVERSATIONS_FILE, donnees)

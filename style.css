@@ -108,6 +108,21 @@
 :root[data-couleur="foret"] { --accent: #16834a; --accent-texte: #fff; --accent-survol: #116b3b; --msg-user-fond: #173a29; --msg-user-texte: #e5f6ec; --focus: rgba(22, 131, 74, .2); --lueur: rgba(22, 131, 74, .1); }
 :root[data-couleur="violet"] { --accent: #7c3aed; --accent-texte: #fff; --accent-survol: #6d28d9; --msg-user-fond: #34204f; --msg-user-texte: #f2eaff; --focus: rgba(124, 58, 237, .2); --lueur: rgba(124, 58, 237, .1); }
 
+/* Contraste renforcé : relève les textes secondaires et les bordures. La
+   seconde règle a plus de spécificité que les tokens du thème clair. */
+:root[data-contraste="renforce"],
+:root[data-contraste="renforce"]:not([data-theme="sombre"]) {
+  --texte-2: var(--texte-0);
+  --texte-3: var(--texte-1);
+  --texte-4: var(--texte-2);
+  --texte-5: var(--texte-3);
+  --texte-6: var(--texte-4);
+  --texte-7: var(--texte-5);
+  --bord-faible: var(--bord-fort);
+  --bord-tenu: var(--bord-fort);
+  --bord: var(--bord-fort);
+}
+
 /* Thème clair — appliqué si le système le demande, sauf choix « sombre ». */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="sombre"]) {
@@ -1432,6 +1447,8 @@ body {
   cursor: pointer;
 }
 .case-a-cocher label { cursor: pointer; }
+.case-conditions { align-items: flex-start; margin: 2px 0; }
+.case-conditions label { line-height: 1.4; }
 
 .form-erreur {
   margin: 0;
@@ -2143,6 +2160,17 @@ a.btn {
 .reglage-aide { font-size: 12.5px; color: var(--texte-5); margin-top: 3px; max-width: 26rem; line-height: 1.5; }
 /* Mention de bas de carte, détachée du dernier réglage. */
 .reglage-note { margin-top: 1.25rem; max-width: none; }
+.compte-formulaire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.compte-champ { display: grid; gap: .35rem; color: var(--texte-3); font-size: .82rem; }
+.compte-champ input { width: 100%; min-width: 0; padding: .7rem .8rem; border: 1px solid var(--bord); border-radius: 9px; background: var(--fond-doux); color: var(--texte-1); font: inherit; }
+.compte-champ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.compte-formulaire .compte-champ:first-child { grid-column: 1 / -1; }
+.compte-action-message { grid-column: 1 / -1; min-height: 1.2em; margin: 0; color: var(--succes); font-size: .82rem; }
+.zone-danger { border-top: 1px solid var(--danger-bord); margin-top: 1rem; padding-top: 1.1rem; }
+.zone-danger .compte-champ { max-width: 24rem; margin: .8rem 0; }
+.btn-danger { border-color: var(--danger-bord); background: var(--danger-fond); color: var(--danger); }
+.btn-danger:hover { border-color: var(--danger); }
+@media (max-width: 560px) { .compte-formulaire { grid-template-columns: 1fr; } .compte-formulaire .compte-champ:first-child { grid-column: auto; } }
 
 /* Sélecteur segmenté : le curseur glisse sous l'option choisie. */
 .segments {

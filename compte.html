@@ -120,6 +120,18 @@
 
       <div class="reglage">
         <div>
+          <div class="reglage-nom" data-i18n="compte.contraste">Contraste</div>
+          <p class="reglage-aide" data-i18n="compte.contraste_aide">Renforce les textes secondaires et les bordures pour mieux les distinguer.</p>
+        </div>
+        <div class="segments" role="radiogroup" aria-label="Contraste" data-pref="contraste" data-i18n-attr="aria-label:compte.contraste">
+          <span class="segments-curseur sans-transition" aria-hidden="true"></span>
+          <button type="button" class="segment" role="radio" aria-checked="false" data-valeur="normal" data-i18n="compte.contraste_normal">Normal</button>
+          <button type="button" class="segment" role="radio" aria-checked="false" data-valeur="renforce" data-i18n="compte.contraste_renforce">Renforcé</button>
+        </div>
+      </div>
+
+      <div class="reglage">
+        <div>
           <div class="reglage-nom" data-i18n="compte.taille">Taille du texte des conversations</div>
           <p class="reglage-aide" data-i18n="compte.taille_aide">
             S'applique aux messages et au champ de saisie de la page de chat.
@@ -138,6 +150,35 @@
         Ces réglages sont enregistrés dans ce navigateur, sur cet appareil. Ils
         fonctionnent que vous soyez connecté ou non.
       </p>
+    </section>
+
+    <section class="carte" id="carteSecurite" hidden>
+      <div class="carte-titre" data-i18n="compte.securite">Sécurité du compte</div>
+      <p class="reglage-aide" id="securiteAide" data-i18n="compte.securite_aide">Changez votre mot de passe ChatPy. Votre mot de passe actuel sera demandé.</p>
+      <form class="compte-formulaire" id="formMotDePasse">
+        <label class="compte-champ"><span data-i18n="compte.mdp_actuel">Mot de passe actuel</span><input type="password" name="actuel" autocomplete="current-password" required></label>
+        <label class="compte-champ"><span data-i18n="compte.mdp_nouveau">Nouveau mot de passe</span><input type="password" name="nouveau" autocomplete="new-password" minlength="8" maxlength="200" required></label>
+        <label class="compte-champ"><span data-i18n="compte.mdp_confirmation">Confirmer le nouveau mot de passe</span><input type="password" name="confirmation" autocomplete="new-password" minlength="8" maxlength="200" required></label>
+        <button class="btn" type="submit" data-i18n="compte.mdp_enregistrer">Mettre à jour le mot de passe</button>
+        <p class="compte-action-message" id="messageMotDePasse" role="status" aria-live="polite"></p>
+      </form>
+      <p class="reglage-aide" id="securiteExterne" hidden></p>
+    </section>
+
+    <section class="carte" id="carteDonnees" hidden>
+      <div class="carte-titre" data-i18n="compte.donnees">Données et confidentialité</div>
+      <div class="reglage">
+        <div><div class="reglage-nom" data-i18n="compte.export">Exporter les conversations</div><p class="reglage-aide" data-i18n="compte.export_aide">Téléchargez une copie JSON de vos conversations enregistrées sur votre compte.</p></div>
+        <button class="btn" type="button" id="boutonExporter" data-i18n="compte.export_bouton">Télécharger mes données</button>
+      </div>
+      <div class="zone-danger">
+        <div class="reglage-nom" data-i18n="compte.supprimer">Supprimer le compte</div>
+        <p class="reglage-aide" data-i18n="compte.supprimer_aide">Cette action supprime votre compte et les conversations enregistrées sur ChatPy. Elle est définitive.</p>
+        <label class="compte-champ"><span data-i18n="compte.supprimer_confirmer">Pour confirmer, saisissez SUPPRIMER</span><input id="confirmationSuppression" autocomplete="off" spellcheck="false"></label>
+        <label class="compte-champ" id="confirmationMdpSuppression"><span data-i18n="compte.mdp_actuel">Mot de passe actuel</span><input id="motDePasseSuppression" type="password" autocomplete="current-password"></label>
+        <button class="btn btn-danger" type="button" id="boutonSupprimer" data-i18n="compte.supprimer_bouton">Supprimer définitivement mon compte</button>
+        <p class="compte-action-message" id="messageSuppression" role="status" aria-live="polite"></p>
+      </div>
     </section>
 
     <p class="conditions-lien"><a href="/conditions">Lire les conditions d’utilisation</a> · <a href="/signaler">Signaler un problème</a></p>
@@ -223,7 +264,7 @@
 
   <footer class="footer">
     <div class="footer-logo">ChatPy</div>
-    <p data-i18n="commun.droits">© 2026 ChatPy — Tous droits réservés</p>
+    <p data-i18n="commun.droits">© 2027 ChatPy — Tous droits réservés</p>
   </footer>
 </div>
 

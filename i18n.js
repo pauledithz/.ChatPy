@@ -320,6 +320,9 @@
     'modale.mot_de_passe_placeholder': ['Entrer votre Mot de passe', 'Enter your password', 'Introduce tu contraseña', 'Passwort eingeben', 'Inserisci la tua password', 'Digite sua senha'],
     'modale.confirmation': ['Confirmer le mot de passe', 'Confirm password', 'Confirmar contraseña', 'Passwort bestätigen', 'Conferma la password', 'Confirmar a senha'],
     'modale.confirmation_placeholder': ['Retapez votre mot de passe', 'Type your password again', 'Vuelve a escribir tu contraseña', 'Passwort erneut eingeben', 'Riscrivi la password', 'Digite a senha novamente'],
+    'modale.accepter_conditions': ['J’accepte les', 'I accept the', 'Acepto las', 'Ich akzeptiere die', 'Accetto le', 'Aceito os'],
+    'modale.conditions': ['conditions d’utilisation', 'terms of use', 'condiciones de uso', 'Nutzungsbedingungen', 'condizioni d’uso', 'termos de uso'],
+    'modale.conditions_requises': ['Vous devez accepter les conditions d’utilisation pour créer un compte.', 'You must accept the terms of use to create an account.', 'Debes aceptar las condiciones de uso para crear una cuenta.', 'Sie müssen die Nutzungsbedingungen akzeptieren, um ein Konto zu erstellen.', 'Devi accettare le condizioni d’uso per creare un account.', 'Você precisa aceitar os termos de uso para criar uma conta.'],
     'modale.rester': ['Rester connecté', 'Stay signed in', 'Mantener la sesión iniciada', 'Angemeldet bleiben', 'Resta connesso', 'Continuar conectado'],
     'modale.oubli': ['Mot de passe oublié ?', 'Forgot your password?', '¿Olvidaste tu contraseña?', 'Passwort vergessen?', 'Password dimenticata?', 'Esqueceu a senha?'],
     'modale.soumettre_connexion': ['Se connecter', 'Sign in', 'Iniciar sesión', 'Anmelden', 'Accedi', 'Entrar'],
@@ -596,6 +599,10 @@
     ],
     'compte.animations_completes': ['Complètes', 'Full', 'Completas', 'Vollständig', 'Complete', 'Completas'],
     'compte.animations_reduites': ['Réduites', 'Reduced', 'Reducidas', 'Reduziert', 'Ridotte', 'Reduzidas'],
+    'compte.contraste': ['Contraste', 'Contrast', 'Contraste', 'Kontrast', 'Contrasto', 'Contraste'],
+    'compte.contraste_aide': ['Renforce les textes secondaires et les bordures pour mieux les distinguer.', 'Strengthens secondary text and borders to make them easier to distinguish.', 'Refuerza el texto secundario y los bordes para distinguirlos mejor.', 'Verstärkt sekundären Text und Ränder, damit sie leichter zu erkennen sind.', 'Rafforza il testo secondario e i bordi per distinguerli meglio.', 'Reforça textos secundários e bordas para facilitar a distinção.'],
+    'compte.contraste_normal': ['Normal', 'Normal', 'Normal', 'Normal', 'Normale', 'Normal'],
+    'compte.contraste_renforce': ['Renforcé', 'High', 'Alto', 'Hoch', 'Alto', 'Alto'],
 
     'compte.taille': ['Taille du texte des conversations', 'Conversation text size', 'Tamaño del texto de las conversaciones', 'Textgröße der Unterhaltungen', 'Dimensione del testo delle conversazioni', 'Tamanho do texto das conversas'],
     'compte.taille_aide': [
@@ -676,7 +683,26 @@
       'In diesem Browser gespeichert, wie die Anzeigeeinstellungen. Die Empfindlichkeit begleitet jede gesendete Frage: Für andere Besucher ändert sich nichts.',
       'Salvate in questo browser, come le impostazioni di visualizzazione. La sensibilità accompagna ogni domanda inviata: non cambia nulla per gli altri visitatori.',
       'Salvas neste navegador, como as configurações de exibição. A sensibilidade acompanha cada pergunta enviada: não muda nada para os outros visitantes.'
-    ]
+    ],
+    'compte.securite': ['Sécurité du compte', 'Account security', 'Seguridad de la cuenta', 'Kontosicherheit', 'Sicurezza dell’account', 'Segurança da conta'],
+    'compte.securite_aide': ['Changez votre mot de passe ChatPy. Votre mot de passe actuel sera demandé.', 'Change your ChatPy password. Your current password will be required.', 'Cambia tu contraseña de ChatPy. Se solicitará tu contraseña actual.', 'Ändern Sie Ihr ChatPy-Passwort. Ihr aktuelles Passwort wird benötigt.', 'Cambia la password ChatPy. Ti verrà richiesta la password attuale.', 'Altere sua senha do ChatPy. Sua senha atual será solicitada.'],
+    'compte.mdp_actuel': ['Mot de passe actuel', 'Current password', 'Contraseña actual', 'Aktuelles Passwort', 'Password attuale', 'Senha atual'],
+    'compte.mdp_nouveau': ['Nouveau mot de passe', 'New password', 'Nueva contraseña', 'Neues Passwort', 'Nuova password', 'Nova senha'],
+    'compte.mdp_confirmation': ['Confirmer le nouveau mot de passe', 'Confirm new password', 'Confirma la nueva contraseña', 'Neues Passwort bestätigen', 'Conferma la nuova password', 'Confirme a nova senha'],
+    'compte.mdp_enregistrer': ['Mettre à jour le mot de passe', 'Update password', 'Actualizar contraseña', 'Passwort aktualisieren', 'Aggiorna password', 'Atualizar senha'],
+    'compte.mdp_succes': ['Votre mot de passe a été modifié.', 'Your password has been changed.', 'Tu contraseña se ha cambiado.', 'Ihr Passwort wurde geändert.', 'La password è stata modificata.', 'Sua senha foi alterada.'],
+    'compte.mdp_externe': ['Le mot de passe de ce compte est géré par {fournisseur}.', 'This account’s password is managed by {fournisseur}.', 'La contraseña de esta cuenta la gestiona {fournisseur}.', 'Das Passwort dieses Kontos wird von {fournisseur} verwaltet.', 'La password di questo account è gestita da {fournisseur}.', 'A senha desta conta é gerenciada pelo {fournisseur}.'],
+    'compte.donnees': ['Données et confidentialité', 'Data and privacy', 'Datos y privacidad', 'Daten und Datenschutz', 'Dati e privacy', 'Dados e privacidade'],
+    'compte.export': ['Exporter les conversations', 'Export conversations', 'Exportar conversaciones', 'Unterhaltungen exportieren', 'Esporta conversazioni', 'Exportar conversas'],
+    'compte.export_aide': ['Téléchargez une copie JSON de vos conversations enregistrées sur votre compte.', 'Download a JSON copy of conversations saved to your account.', 'Descarga una copia JSON de las conversaciones guardadas en tu cuenta.', 'Laden Sie eine JSON-Kopie der in Ihrem Konto gespeicherten Unterhaltungen herunter.', 'Scarica una copia JSON delle conversazioni salvate nel tuo account.', 'Baixe uma cópia JSON das conversas salvas na sua conta.'],
+    'compte.export_bouton': ['Télécharger mes données', 'Download my data', 'Descargar mis datos', 'Meine Daten herunterladen', 'Scarica i miei dati', 'Baixar meus dados'],
+    'compte.supprimer': ['Supprimer le compte', 'Delete account', 'Eliminar cuenta', 'Konto löschen', 'Elimina account', 'Excluir conta'],
+    'compte.supprimer_aide': ['Cette action supprime votre compte et les conversations enregistrées sur ChatPy. Elle est définitive.', 'This permanently deletes your account and conversations saved on ChatPy.', 'Esto elimina definitivamente tu cuenta y las conversaciones guardadas en ChatPy.', 'Dadurch werden Ihr Konto und Ihre auf ChatPy gespeicherten Unterhaltungen endgültig gelöscht.', 'Questa azione elimina definitivamente l’account e le conversazioni salvate su ChatPy.', 'Isso exclui permanentemente sua conta e as conversas salvas no ChatPy.'],
+    'compte.supprimer_confirmer': ['Pour confirmer, saisissez SUPPRIMER', 'To confirm, type SUPPRIMER', 'Para confirmar, escribe SUPPRIMER', 'Geben Sie zur Bestätigung SUPPRIMER ein', 'Per confermare, digita SUPPRIMER', 'Para confirmar, digite SUPPRIMER'],
+    'compte.supprimer_bouton': ['Supprimer définitivement mon compte', 'Permanently delete my account', 'Eliminar mi cuenta definitivamente', 'Mein Konto endgültig löschen', 'Elimina definitivamente il mio account', 'Excluir minha conta permanentemente'],
+    'compte.supprimer_mot_incorrect': ['Saisissez SUPPRIMER pour continuer.', 'Type SUPPRIMER to continue.', 'Escribe SUPPRIMER para continuar.', 'Geben Sie SUPPRIMER ein, um fortzufahren.', 'Digita SUPPRIMER per continuare.', 'Digite SUPPRIMER para continuar.'],
+    'compte.supprimer_dialogue': ['Dernière vérification : supprimer ce compte et ses conversations enregistrées ?', 'Final check: delete this account and its saved conversations?', 'Última confirmación: ¿eliminar esta cuenta y sus conversaciones guardadas?', 'Letzte Bestätigung: Dieses Konto und seine gespeicherten Unterhaltungen löschen?', 'Ultima conferma: eliminare questo account e le conversazioni salvate?', 'Confirmação final: excluir esta conta e suas conversas salvas?'],
+    'compte.action_erreur': ['Impossible de terminer cette action. Réessayez.', 'Could not complete this action. Please try again.', 'No se pudo completar esta acción. Inténtalo de nuevo.', 'Diese Aktion konnte nicht abgeschlossen werden. Bitte versuchen Sie es erneut.', 'Impossibile completare l’azione. Riprova.', 'Não foi possível concluir esta ação. Tente novamente.']
   };
 
   // ── Résolution de la langue ────────────────────────────────────────────────

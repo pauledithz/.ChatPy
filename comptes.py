@@ -156,6 +156,19 @@ MESSAGES = {
         "it": "Indirizzo email o password non corretti.",
         "pt": "Endereço de e-mail ou senha incorretos.",
     },
+    "mot_de_passe_actuel_incorrect": {
+        "fr": "Le mot de passe actuel est incorrect.", "en": "The current password is incorrect.",
+        "es": "La contraseña actual es incorrecta.", "de": "Das aktuelle Passwort ist falsch.",
+        "it": "La password attuale non è corretta.", "pt": "A senha atual está incorreta.",
+    },
+    "compte_externe_sans_mot_de_passe": {
+        "fr": "Ce compte utilise Google ou GitHub et n’a pas de mot de passe ChatPy.",
+        "en": "This account uses Google or GitHub and has no ChatPy password.",
+        "es": "Esta cuenta usa Google o GitHub y no tiene contraseña de ChatPy.",
+        "de": "Dieses Konto verwendet Google oder GitHub und hat kein ChatPy-Passwort.",
+        "it": "Questo account usa Google o GitHub e non ha una password ChatPy.",
+        "pt": "Esta conta usa Google ou GitHub e não tem uma senha do ChatPy.",
+    },
 }
 
 
@@ -353,3 +366,36 @@ def verifier(email, mot_de_passe, langue=LANGUE_DEFAUT):
     except (sqlite3.Error, OSError, RuntimeError) as erreur:
         print(f"⚠️  Connexion locale non enregistrée dans la base : {erreur}")
     return _publier(compte), None
+
+
+def changer_mot_de_passe(identifiant, actuel, nouveau, confirmation, langue=LANGUE_DEFAUT):
+    """Vérifie l'ancien secret et remplace son empreinte pour un compte local."""
+    compte = bdd.lire_compte_par_identifiant("local", identifiant)
+    if not compte:
+        return _msg("compte_externe_sans_mot_de_passe", langue)
+    if not isinstance(actuel, str) or not isinstance(nouveau, str):
+        return _msg("mot_de_passe_manquant", langue)
+    if not isinstance(confirmation, str) or confirmation != nouveau:
+        return _msg("confirmation_differente", langue)
+    try:
+        correct = check_password_hash(compte["empreinte"], actuel[:MAX_MOT_DE_PASSE])
+    except (AttributeError, TypeError, ValueError):
+        correct = False
+    if not correct:
+        return _msg("mot_de_passe_actuel_incorrect", langue)
+    valeurs, motif = valider(compte["email"], nouveau, confirmation, compte["nom"], langue)
+    if motif:
+        return motif
+    bdd.modifier_empreinte_locale(identifiant, _generer_empreinte(valeurs["mot_de_passe"]))
+    return None
+
+
+def mot_de_passe_correspond(identifiant, mot_de_passe):
+    """Vérifie le mot de passe d'un compte local sans modifier sa session."""
+    compte = bdd.lire_compte_par_identifiant("local", identifiant)
+    if not compte or not isinstance(mot_de_passe, str):
+        return False
+    try:
+        return check_password_hash(compte["empreinte"], mot_de_passe[:MAX_MOT_DE_PASSE])
+    except (AttributeError, TypeError, ValueError):
+        return False

@@ -9,7 +9,7 @@ import unicodedata
 from difflib import get_close_matches, SequenceMatcher
 
 _DIR              = os.path.dirname(os.path.abspath(__file__))
-VERSION           = "1.6"
+VERSION           = "1.9.0"
 HISTORY_FILE      = os.path.join(_DIR, ".chatpy_history.json")
 FAQ_FILE          = os.path.join(_DIR, "faq.json")
 AIDE_CONCEPTS_FILE = os.path.join(_DIR, "aide_concepts.json")

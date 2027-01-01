@@ -36,6 +36,7 @@
     couleur: { valeurs: ['neutre', 'ocean', 'foret', 'violet'], defaut: 'neutre', attribut: 'data-couleur' },
     animations: { valeurs: ['auto', 'reduites'], defaut: 'auto', attribut: 'data-animations' },
     taille: { valeurs: ['petite', 'normale', 'grande'], defaut: 'normale', attribut: 'data-taille' },
+    contraste: { valeurs: ['normal', 'renforce'], defaut: 'normal', attribut: 'data-contraste' },
     suggestions: { valeurs: ['visibles', 'masquees'], defaut: 'visibles', attribut: 'data-suggestions' },
     retours: { valeurs: ['visibles', 'masques'], defaut: 'visibles', attribut: 'data-retours' },
     // L'indicateur de saisie se supprime à la source dans chat.js : le masquer

@@ -154,6 +154,10 @@ class _Session:
         self._curseur.executemany(sql, list(series))
         return []
 
+    @property
+    def rowcount(self):
+        return self._curseur.rowcount
+
 
 @contextlib.contextmanager
 def connexion():
@@ -240,6 +244,46 @@ def noter_connexion(fournisseur, identifiant):
             "WHERE fournisseur = ? AND id_externe = ?",
             (maintenant(), fournisseur, identifiant),
         )
+
+
+def compte_existe(fournisseur, identifiant):
+    """Indique si l'identité de session correspond toujours à un compte."""
+    with connexion() as cnx:
+        return bool(cnx.execute(
+            "SELECT 1 FROM utilisateurs WHERE fournisseur = ? AND id_externe = ?",
+            (fournisseur, str(identifiant)),
+        ))
+
+
+def lire_compte_par_identifiant(fournisseur, identifiant):
+    """Retourne les champs utiles au changement de mot de passe."""
+    with connexion() as cnx:
+        lignes = cnx.execute(
+            "SELECT id_externe, nom, email, empreinte FROM utilisateurs "
+            "WHERE fournisseur = ? AND id_externe = ?",
+            (fournisseur, str(identifiant)),
+        )
+    return lignes[0] if lignes else None
+
+
+def modifier_empreinte_locale(identifiant, empreinte):
+    """Remplace l'empreinte d'un compte local."""
+    with connexion() as cnx:
+        cnx.execute(
+            "UPDATE utilisateurs SET empreinte = ? "
+            "WHERE fournisseur = 'local' AND id_externe = ?",
+            (empreinte, str(identifiant)),
+        )
+
+
+def supprimer_compte(fournisseur, identifiant):
+    """Efface un compte et renvoie si une ligne a été supprimée."""
+    with connexion() as cnx:
+        cnx.execute(
+            "DELETE FROM utilisateurs WHERE fournisseur = ? AND id_externe = ?",
+            (fournisseur, str(identifiant)),
+        )
+        return cnx.rowcount > 0
 
 
 def enregistrer_connexion(utilisateur):

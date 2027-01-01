@@ -100,6 +100,8 @@ L'URL de redirection doit être identique au caractère près, sinon le fourniss
 
 La connexion vit dans le cookie de session. Une fois connecté, vos conversations sont archivées côté serveur (`conversations.json`, cloisonné par compte) et vous les retrouvez depuis n'importe quel appareil ; sans compte, elles restent dans votre navigateur. Le journal `.chatpy_history.json`, lui, alimente le contexte du bot et reste commun à tous.
 
+Depuis **Mon compte** (`/compte`), un compte local peut modifier son mot de passe après avoir fourni l'ancien. Tous les comptes connectés peuvent télécharger leurs conversations archivées en JSON ou supprimer leur compte et ces archives ; la suppression d'un compte local demande aussi son mot de passe. Les réglages d'apparence et du chatbot restent enregistrés dans le navigateur, appareil par appareil.
+
 ---
 
 
