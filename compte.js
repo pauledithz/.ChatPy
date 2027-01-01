@@ -188,7 +188,31 @@
     window.ChatPyMoi.then(function (moi) {
       if (chargement) chargement.remove();
       rendreIdentite(moi);
-      document.addEventListener('chatpy:langue', function () { rendreIdentite(moi); });
+      var carteSecurite = document.getElementById('carteSecurite');
+      var carteDonnees = document.getElementById('carteDonnees');
+      if (carteSecurite) carteSecurite.hidden = !moi.connecte;
+      if (carteDonnees) carteDonnees.hidden = !moi.connecte;
+      var formulaireMdp = document.getElementById('formMotDePasse');
+      var securiteExterne = document.getElementById('securiteExterne');
+      if (moi.connecte && moi.fournisseur !== 'local') {
+        if (formulaireMdp) formulaireMdp.hidden = true;
+        var confirmationMdpSuppression = document.getElementById('confirmationMdpSuppression');
+        if (confirmationMdpSuppression) confirmationMdpSuppression.hidden = true;
+        if (securiteExterne) {
+          securiteExterne.hidden = false;
+          securiteExterne.textContent = T('compte.mdp_externe', {
+            fournisseur: FOURNISSEURS[moi.fournisseur] || moi.fournisseur
+          });
+        }
+      }
+      document.addEventListener('chatpy:langue', function () {
+        rendreIdentite(moi);
+        if (securiteExterne && moi.connecte && moi.fournisseur !== 'local') {
+          securiteExterne.textContent = T('compte.mdp_externe', {
+            fournisseur: FOURNISSEURS[moi.fournisseur] || moi.fournisseur
+          });
+        }
+      });
     });
   } else if (chargement) {
     // Sans serveur (page ouverte directement), l'identité est indisponible ;
@@ -196,6 +220,92 @@
     chargement.setAttribute('data-i18n', 'compte.identite_indisponible');
     chargement.textContent = T('compte.identite_indisponible');
   }
+
+  // ── Sécurité et données du compte ────────────────────────────────────────
+  function langueCourante() {
+    return window.ChatPyI18n ? window.ChatPyI18n.langue() : 'fr';
+  }
+
+  function lireJson(reponse) {
+    return reponse.json().catch(function () { return {}; });
+  }
+
+  var formulaireMdp = document.getElementById('formMotDePasse');
+  if (formulaireMdp) {
+    formulaireMdp.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      var message = document.getElementById('messageMotDePasse');
+      var bouton = formulaireMdp.querySelector('button[type="submit"]');
+      var valeurs = new FormData(formulaireMdp);
+      bouton.disabled = true;
+      message.textContent = '';
+      try {
+        var reponse = await fetch('/api/compte/mot-de-passe', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ actuel: valeurs.get('actuel'), nouveau: valeurs.get('nouveau'),
+            confirmation: valeurs.get('confirmation'), langue: langueCourante() })
+        });
+        var donnees = await lireJson(reponse);
+        if (!reponse.ok) throw new Error(donnees.error || T('compte.action_erreur'));
+        formulaireMdp.reset();
+        message.textContent = T('compte.mdp_succes');
+      } catch (erreur) {
+        message.textContent = erreur.message || T('compte.action_erreur');
+      } finally { bouton.disabled = false; }
+    });
+  }
+
+  var boutonExporter = document.getElementById('boutonExporter');
+  if (boutonExporter) boutonExporter.addEventListener('click', async function () {
+    boutonExporter.disabled = true;
+    try {
+      var reponse = await fetch('/api/compte/export', { cache: 'no-store' });
+      var donnees = await lireJson(reponse);
+      if (!reponse.ok) throw new Error(donnees.error || T('compte.action_erreur'));
+      var fichier = new Blob([JSON.stringify(donnees, null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(fichier);
+      var lien = document.createElement('a');
+      lien.href = url;
+      lien.download = 'chatpy-conversations.json';
+      document.body.appendChild(lien);
+      lien.click();
+      lien.remove();
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    } catch (erreur) { window.alert(erreur.message || T('compte.action_erreur')); }
+    finally { boutonExporter.disabled = false; }
+  });
+
+  var boutonSupprimer = document.getElementById('boutonSupprimer');
+  if (boutonSupprimer) boutonSupprimer.addEventListener('click', async function () {
+    var saisie = document.getElementById('confirmationSuppression');
+    var message = document.getElementById('messageSuppression');
+    if (saisie.value.trim() !== 'SUPPRIMER') {
+      message.textContent = T('compte.supprimer_mot_incorrect');
+      saisie.focus();
+      return;
+    }
+    if (!window.confirm(T('compte.supprimer_dialogue'))) return;
+    boutonSupprimer.disabled = true;
+    try {
+      var reponse = await fetch('/api/compte', {
+        method: 'DELETE', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ confirmation: 'SUPPRIMER',
+          mot_de_passe: document.getElementById('motDePasseSuppression').value })
+      });
+      var donnees = await lireJson(reponse);
+      if (!reponse.ok) throw new Error(donnees.error || T('compte.action_erreur'));
+      try {
+        var identite = window.ChatPyMoi ? await window.ChatPyMoi : null;
+        if (identite && window.ChatPyClePhotoLocale) {
+          window.localStorage.removeItem(window.ChatPyClePhotoLocale(identite));
+        }
+      } catch (e) { /* La suppression du compte reste terminée si le stockage local est bloqué. */ }
+      window.location.assign(donnees.redirection || '/');
+    } catch (erreur) {
+      message.textContent = erreur.message || T('compte.action_erreur');
+      boutonSupprimer.disabled = false;
+    }
+  });
 
   // ── Sélecteurs segmentés ──────────────────────────────────────────────────
 

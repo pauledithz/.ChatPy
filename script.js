@@ -323,6 +323,7 @@ const champNom = document.getElementById('champNom');
 const champEmail = document.getElementById('champEmail');
 const champMotDePasse = document.getElementById('champMotDePasse');
 const champConfirmation = document.getElementById('champConfirmation');
+const champConditions = document.getElementById('champConditions');
 const champRester = document.getElementById('champRester');
 const formErreur = document.getElementById('formErreur');
 const boutonSoumettre = document.getElementById('boutonSoumettre');
@@ -413,8 +414,14 @@ if (formCompte) {
       langue: window.ChatPyI18n ? window.ChatPyI18n.langue() : 'fr'
     };
     if (modeInscription) {
+      if (!champConditions.checked) {
+        afficherMessage(T('modale.conditions_requises'));
+        champConditions.focus();
+        return;
+      }
       corps.nom = champNom.value;
       corps.confirmation = champConfirmation.value;
+      corps.conditions_acceptees = champConditions.checked;
     }
 
     boutonSoumettre.disabled = true;
